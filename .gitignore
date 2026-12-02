@@ -1,0 +1,6 @@
+*.png
+__pycache__/
+emoji/
+emoji.css
+shot.py
+.chk.js
