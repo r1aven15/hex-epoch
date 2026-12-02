@@ -114,7 +114,8 @@ function openCity(id) {
   });
   html += '</div>';
 
-  html += '<div class="sec">ВОЙСКО · ' + (G.units.length + G.ships.length) + '/8</div>';
+  html += '<div class="sec">ВОЙСКО · ' + (G.units.length + G.ships.length) + '/8</div>' +
+    '<div style="font-size:11.5px;line-height:1.55;opacity:.68;padding:0 4px 8px">Город сам выращивает защитников: при росте населения и при смене эпохи появляется бесплатный отряд рядом с городом.</div>';
   ['inf', 'arch', 'cav', 'scout', 'settler', 'ship'].forEach(function (t) {
     var U = UNITS[t], cc = unitCost(t), aff = canAfford(cc);
     var needPort = t === 'ship' && !myCities().some(function (x) { return x.slots.some(function (s) { return s.type === 'port'; }); });
@@ -382,7 +383,6 @@ function startGame() {
   ensureLabels();
   updateHUD();
   closeSheet();
-  if (!window.__loopStarted) { window.__loopStarted = true; render(0); }
   if (!G.hintShown) {
     G.hintShown = 1;
     setTimeout(function () { toast('🏛 Открой ГОРОД и построй первый район'); }, 800);
@@ -482,6 +482,7 @@ function init() {
   buildWorld();
   ensureLabels();
   updateHUD();
+  window.__loopStarted = true;
   render(0);
 }
 

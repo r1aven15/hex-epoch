@@ -414,6 +414,21 @@ function captureCity(c) {
   checkPlanetWin();
 }
 
+function grantCityUnit(c) {
+  if (G.units.length >= 10) return false;
+  var pool = G.era >= 3 ? ['cav', 'arch', 'inf'] : (G.era >= 2 ? ['arch', 'inf'] : ['inf', 'scout']);
+  var spot = freeAdjacent(c.q, c.r, false);
+  if (!spot) return false;
+  var type = pick(pool);
+  var u = makeUnit(type, spot.q, spot.r);
+  u.free = 1; u.mp = 0;
+  G.units.push(u);
+  syncUnits();
+  toast('⚔️ ' + c.name + ' вырастил ' + UNITS[type].name);
+  log('Город дал войско: ' + UNITS[type].name);
+  return true;
+}
+
 /* ---------- рейдеры ---------- */
 function spawnRaid(n) {
   for (var i = 0; i < n; i++) {
@@ -591,7 +606,7 @@ function endTurn() {
     if (G.foodStore >= 44 + totalPop() * 16) {
       G.foodStore = 0;
       var c = myCities()[0];
-      if (c) c.pop++;
+      if (c) { c.pop++; grantCityUnit(c); }
       toast('👥 Население выросло');
       log('Население +1');
     }
@@ -642,7 +657,7 @@ function advanceEra() {
   G.eraProg = 0;
   var forests = G.map.tiles.filter(function (t) { return t.terr === 'forest'; });
   shuffle(forests).slice(0, 3).forEach(function (t) { t.terr = 'plain'; });
-  myCities().forEach(function (c) { c.hp = cityMaxHp(c); });
+  myCities().forEach(function (c) { c.hp = cityMaxHp(c); grantCityUnit(c); });
   log('Новая эпоха: ' + ERAS[G.era - 1].n);
   buildWorld();
   updateHUD();

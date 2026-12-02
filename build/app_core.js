@@ -331,6 +331,7 @@ function render(now) {
     waterMats[i].emissiveIntensity = 0.22 + 0.12 * Math.sin(clock * 1.6 + i);
   }
   tickUnits(dt);
+  tickWorld(dt);
   if (G && G.map) updateLabels();
   camera.lookAt(camTarget);
   renderer.render(scene, camera);
