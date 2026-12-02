@@ -24,10 +24,10 @@ html,body{margin:0;height:100%;overflow:hidden;background:radial-gradient(ellips
 #chips{display:flex;gap:5px;flex-wrap:wrap}
 .chip{display:flex;align-items:center;gap:4px;background:rgba(9,15,26,.82);
   border:1px solid rgba(120,180,255,.18);border-radius:10px;padding:4px 8px;
-  font-size:12.5px;font-weight:800;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+  font-size:12.5px;font-weight:800;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);pointer-events:auto}
 .chip b{color:#ffd479;font-weight:900}
 .chip.era{background:linear-gradient(135deg,rgba(90,60,160,.85),rgba(40,26,80,.9));border-color:rgba(180,150,255,.4)}
-#toasts{position:fixed;left:0;right:0;top:calc(env(safe-area-inset-top,0px) + 84px);z-index:25;
+#toasts{position:fixed;left:0;right:0;top:calc(env(safe-area-inset-top,0px) + 92px);z-index:25;
   display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none}
 .toast{background:rgba(12,20,34,.94);border:1px solid rgba(140,200,255,.28);border-radius:12px;
   padding:8px 14px;font-size:13px;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.45);
@@ -86,7 +86,10 @@ html,body{margin:0;height:100%;overflow:hidden;background:radial-gradient(ellips
   font-weight:900;background:rgba(120,180,255,.16);color:#dbe7ff}
 .mini:active{transform:scale(.96)}
 .mini.gold{background:linear-gradient(180deg,#ffd977,#e8a52f);color:#241705}
-.mini.red{background:rgba(255,90,90,.2);color:#ffb3b3}
+.tabs{display:flex;gap:6px;overflow:auto;margin-bottom:8px;padding-bottom:2px}
+.tab{border:1px solid rgba(120,180,255,.2);background:rgba(20,30,50,.7);color:#cfe0ff;
+  border-radius:10px;padding:6px 10px;font-family:inherit;font-size:11.5px;font-weight:900;white-space:nowrap}
+.tab.on{background:linear-gradient(180deg,#ffd977,#e8a52f);color:#241705;border-color:#ffe6a8}
 #modalWrap{position:fixed;inset:0;z-index:40;display:none;align-items:center;justify-content:center;
   padding:16px;background:rgba(3,6,12,.72);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
 #modalWrap.on{display:flex}
@@ -103,19 +106,30 @@ html,body{margin:0;height:100%;overflow:hidden;background:radial-gradient(ellips
 .opt .e{display:block;font-size:11px;font-weight:700;opacity:.62;margin-top:3px}
 .opt:disabled{opacity:.4}
 #menu{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;
-  align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;
-  background:radial-gradient(ellipse at 50% 30%,#16264a 0%,#070b14 70%)}
+  align-items:center;justify-content:center;gap:12px;padding:24px;text-align:center;
+  background:radial-gradient(ellipse at 50% 30%,#16264a 0%,#070b14 70%);overflow:auto}
 #menu.off{display:none}
 #menu h1{font-size:34px;margin:0;letter-spacing:.14em;font-weight:900;
   background:linear-gradient(180deg,#ffe6a8,#e8a52f);-webkit-background-clip:text;background-clip:text;
   color:transparent;filter:drop-shadow(0 6px 18px rgba(230,165,50,.3))}
 #menu .tag{font-size:12px;letter-spacing:.22em;opacity:.55;font-weight:800;margin-top:-6px}
-#menu .rules{font-size:12.5px;line-height:1.6;opacity:.75;max-width:340px;margin-top:6px}
+#menu .rules{font-size:12.5px;line-height:1.6;opacity:.75;max-width:340px;margin-top:2px}
+#sizePick{display:flex;gap:8px;margin-top:4px}
+.sz{width:78px;border:1px solid rgba(120,180,255,.25);background:rgba(16,24,40,.9);color:#cfe0ff;
+  border-radius:14px;padding:10px 4px;font-family:inherit;font-weight:900;font-size:17px;line-height:1.1}
+.sz span{display:block;font-size:9.5px;font-weight:800;opacity:.6;margin-top:4px;letter-spacing:.02em}
+.sz.on{background:linear-gradient(180deg,#ffd977,#e8a52f);color:#241705;border-color:#ffe6a8}
 #menu .big{border:0;border-radius:16px;padding:15px 42px;font-family:inherit;font-size:15px;
   font-weight:900;letter-spacing:.1em;background:linear-gradient(180deg,#ffd977,#e8a52f);color:#241705;
   box-shadow:0 12px 30px rgba(240,175,60,.35)}
 #menu .link{background:none;border:0;color:#9fc0ff;font-family:inherit;font-size:12.5px;
   font-weight:800;text-decoration:underline;opacity:.8}
+#promoRow{display:flex;gap:6px;align-items:center;margin-top:2px}
+#promoIn{background:rgba(10,16,28,.9);border:1px solid rgba(120,180,255,.25);border-radius:10px;
+  color:#e6efff;padding:8px 10px;font-family:inherit;font-size:12px;width:190px;outline:none}
+#promoBtn{border:1px solid rgba(120,180,255,.25);background:rgba(120,180,255,.14);color:#dbe7ff;
+  border-radius:10px;padding:8px 12px;font-family:inherit;font-size:11.5px;font-weight:900}
+#promoState{font-size:10.5px;font-weight:800;opacity:.8;min-height:14px}
 </style>
 </head>
 <body>
@@ -137,18 +151,62 @@ html,body{margin:0;height:100%;overflow:hidden;background:radial-gradient(ellips
 <div id="modalWrap"><div class="modal" id="modalBox"></div></div>
 <div id="menu">
   <h1>ЭПОХИ</h1>
-  <div class="tag">ИМПЕРИЯ НА ГЕКСАХ</div>
-  <div class="rules">Развивай город, принимай указы, переживай эпохи.<br>
-    Каждые 4 хода — событие, каждые 5 — новый указ, каждые 12 — новая эпоха.<br>
-    Переживи 40 ходов и набери больше всех очков.</div>
-  <button class="big" id="btnPlay">ИГРАТЬ</button>
+  <div class="tag">КОЛОНИЗАЦИЯ ПЛАНЕТ</div>
+  <div class="rules">Высадись на планету, построй города, переживи 4 эпохи.<br>
+    Туман войны, колонисты, порты, дороги и чужие колонии.<br>
+    Победил планету — забери реликвию и лети дальше.</div>
+  <div id="sizePick">
+    <button class="sz" data-size="S">S<span>10×8 · 1 сосед</span></button>
+    <button class="sz on" data-size="M">M<span>14×10 · 2 соседа</span></button>
+    <button class="sz" data-size="L">L<span>18×12 · 3 соседа</span></button>
+  </div>
+  <button class="big" id="btnPlay">ВЫСАДКА</button>
   <button class="link" id="btnContinue" style="display:none">Продолжить сохранение</button>
-  <div style="position:absolute;bottom:18px;font-size:10.5px;letter-spacing:.18em;opacity:.35;font-weight:800">ПРОТОТИП · v0.1</div>
+  <div id="promoRow">
+    <input id="promoIn" placeholder="промокод" autocomplete="off">
+    <button id="promoBtn">ОК</button>
+  </div>
+  <div id="promoState"></div>
+  <div style="position:absolute;bottom:14px;font-size:10.5px;letter-spacing:.18em;opacity:.35;font-weight:800">ПРОТОТИП · v0.2</div>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 /* ================= ЭПОХИ — ядро ================= */
-var CFG = { W: 12, H: 9, TURNS: 40, HEX: 2.0, CITY_COL: 6, CITY_ROW: 4, ERA_LEN: 12, MIN_ERA: 6, ERA_SCI: 45 };
+var CFG = { HEX: 2.0, TURNS: 40, ERA_LEN: 12, MIN_ERA: 6, ERA_SCI: 45 };
+
+var MAP_SIZES = {
+  S: { W: 10, H: 8,  rivals: 1, sub: '10×8 · 1 сосед' },
+  M: { W: 14, H: 10, rivals: 2, sub: '14×10 · 2 соседа' },
+  L: { W: 18, H: 12, rivals: 3, sub: '18×12 · 3 соседа' }
+};
+
+var PLANETS = [
+  { id: 'terra', name: 'ТЕРРА', icon: '🌍', law: 'Плодородный мир: +20% еды',
+    mult: { food: 1.2, wood: 1, gold: 1, sci: 1, iron: 1 },
+    pal: { plain: [0x74ab48, 0x4e7031], forest: [0x2f6b3a, 0x1e4a28], hills: [0x7d6f4c, 0x554a32], water: [0x2f6fb5, 0x1a4270] },
+    w: { plain: 0.50, forest: 0.26, hills: 0.14, water: 0.10 }, hazard: null },
+  { id: 'cryos', name: 'КРИОС', icon: '❄️', law: 'Мерзлота: −30% еды, +30% железа',
+    mult: { food: 0.7, wood: 0.9, gold: 1, sci: 1.1, iron: 1.3 },
+    pal: { plain: [0xd6e4ef, 0xa6bacb], forest: [0x4a6f7d, 0x2f4a55], hills: [0x9fb2c2, 0x6d8290], water: [0x5aa0d8, 0x2f6fa0] },
+    w: { plain: 0.44, forest: 0.20, hills: 0.26, water: 0.10 }, hazard: 'snow' },
+  { id: 'vulcan', name: 'ВУЛКАН', icon: '🌋', law: 'Пепел: +40% руды, −20% дерева',
+    mult: { food: 0.9, wood: 0.8, gold: 1.1, sci: 1, iron: 1.4 },
+    pal: { plain: [0x8a5a3a, 0x5e3a26], forest: [0x5a3a2a, 0x3a2418], hills: [0x6a5a58, 0x463a38], water: [0xd86a2a, 0x8a3a12] },
+    w: { plain: 0.44, forest: 0.12, hills: 0.34, water: 0.10 }, hazard: 'lava' },
+  { id: 'rot', name: 'ГНИЛЬ', icon: '☣️', law: 'Споры: +30% науки, −20% еды',
+    mult: { food: 0.8, wood: 1.1, gold: 1, sci: 1.3, iron: 1 },
+    pal: { plain: [0x6f8a3a, 0x4a5e26], forest: [0x3a5e2a, 0x243c18], hills: [0x7a6f4c, 0x4e4630], water: [0x4a9a6a, 0x2a6a46] },
+    w: { plain: 0.42, forest: 0.30, hills: 0.16, water: 0.12 }, hazard: 'spores' }
+];
+
+var RELICS = [
+  { id: 'ark',    name: 'Ковчег',    icon: '🚀', desc: '+1 город сверх лимита' },
+  { id: 'gen',    name: 'Генератор', icon: '⚡', desc: '+30% науки' },
+  { id: 'shield', name: 'Щит',       icon: '🛡', desc: '+50% защиты городов' },
+  { id: 'nav',    name: 'Навигатор', icon: '⛵', desc: 'Корабли +2 движения' },
+  { id: 'bio',    name: 'Симбиоз',   icon: '🌱', desc: '+25% еды' },
+  { id: 'vault',  name: 'Хранилище', icon: '💎', desc: '+150 золота на старте' }
+];
 
 var TERRAIN = {
   plain:  { name: 'Равнина', top: 0x74ab48, side: 0x4e7031, h: 0.34, food: 2, wood: 0, gold: 0, iron: 0 },
@@ -158,41 +216,43 @@ var TERRAIN = {
 };
 
 var BUILD = {
-  farm:     { name: 'Ферма',      icon: '🌾', cost: { wood: 25 },          out: { food: 3 },           desc: 'Кормит империю и растит население' },
-  sawmill:  { name: 'Лесопилка',  icon: '🪵', cost: { wood: 15, gold: 15 }, out: { wood: 4 },           desc: 'Древесина для построек' },
-  market:   { name: 'Рынок',      icon: '💰', cost: { wood: 30 },          out: { gold: 4 },           desc: 'Золото на наёмников и подарки' },
-  library:  { name: 'Библиотека', icon: '📚', cost: { wood: 35, gold: 25 }, out: { sci: 4 }, unique: 1,  desc: 'Наука ускоряет смену эпох' },
-  mine:     { name: 'Шахта',      icon: '⛏',  cost: { wood: 50, gold: 40 }, out: { iron: 3 }, unique: 1, era: 3, desc: 'Железо для конницы и чудес' },
-  barracks: { name: 'Казармы',    icon: '🛡',  cost: { wood: 40, gold: 30 }, out: { def: 5, gold: 1 }, unique: 1, desc: 'Защита города и дешёвые войска' },
-  walls:    { name: 'Стены',      icon: '🧱', cost: { wood: 55 },          out: { def: 8 }, unique: 1,   desc: 'Держат осаду рейдеров' },
-  temple:   { name: 'Храм',       icon: '⛩',  cost: { wood: 35, gold: 45 }, out: { sci: 2, mood: 1 }, unique: 1, desc: 'Наука и добрые соседи' }
+  farm:     { name: 'Ферма',      icon: '🌾', cost: { wood: 25 },            out: { food: 3 },           desc: 'Кормит колонию' },
+  sawmill:  { name: 'Лесопилка',  icon: '🪵', cost: { wood: 15, gold: 15 },   out: { wood: 3 },           desc: 'Древесина для строек' },
+  market:   { name: 'Рынок',      icon: '💰', cost: { wood: 30 },            out: { gold: 3 },           desc: 'Золото на войска' },
+  library:  { name: 'Библиотека', icon: '📚', cost: { wood: 35, gold: 25 },   out: { sci: 4 }, unique: 1,  desc: 'Наука ускоряет эпохи' },
+  mine:     { name: 'Шахта',      icon: '⛏',  cost: { wood: 50, gold: 40 },   out: { iron: 3 }, unique: 1, era: 3, desc: 'Железо для конницы' },
+  barracks: { name: 'Казармы',    icon: '🛡',  cost: { wood: 40, gold: 30 },   out: { def: 5, gold: 1 }, unique: 1, desc: 'Защита и наёмники' },
+  walls:    { name: 'Стены',      icon: '🧱', cost: { wood: 55 },            out: { def: 8 }, unique: 1,   desc: 'Держат осаду' },
+  temple:   { name: 'Храм',       icon: '⛩',  cost: { wood: 35, gold: 45 },   out: { sci: 2, mood: 1 }, unique: 1, desc: 'Наука и добрые соседи' },
+  port:     { name: 'Порт',       icon: '⚓', cost: { wood: 45, gold: 35 },   out: { gold: 3 }, unique: 1, coastal: 1, desc: 'Корабли и морская торговля' }
 };
-var BUILD_KEYS = ['farm', 'sawmill', 'market', 'library', 'mine', 'barracks', 'walls', 'temple'];
+var BUILD_KEYS = ['farm', 'sawmill', 'market', 'library', 'mine', 'barracks', 'walls', 'temple', 'port'];
 var LVL_MUL = [0, 1, 2.2, 3.6, 5.2];
 var LVL_COST = [0, 1, 1.9, 3.2, 5.0];
 
 var WONDERS = [
-  { id: 'pyramids',  name: 'Пирамиды',            icon: '🔺', cost: { wood: 150, gold: 100 }, desc: '+50% еды навсегда',        aiRate: 3.0 },
-  { id: 'library',   name: 'Великая библиотека',  icon: '📜', cost: { wood: 120, sci: 120 },  desc: '+60% науки навсегда',      aiRate: 2.7 },
-  { id: 'colosseum', name: 'Колизей',             icon: '🏛', cost: { gold: 200, wood: 120 }, desc: '+2 настроения, +4 защиты', aiRate: 2.9 }
+  { id: 'pyramids',  name: 'Пирамиды',           icon: '🔺', cost: { wood: 150, gold: 100 }, desc: '+50% еды до конца планеты', aiRate: 3.0 },
+  { id: 'library',   name: 'Великая библиотека', icon: '📜', cost: { wood: 120, sci: 120 },  desc: '+60% науки до конца планеты', aiRate: 2.7 },
+  { id: 'colosseum', name: 'Колизей',            icon: '🏛', cost: { gold: 200, wood: 120 }, desc: '+2 настроения, +4 защиты', aiRate: 2.9 }
 ];
+var BEACON = { id: 'beacon', name: 'МАЯК', icon: '🗼', cost: { wood: 220, gold: 180, sci: 120 }, desc: 'Победа на планете' };
 
 var DECREES = [
   { id: 'barn',    name: 'Амбары',          icon: '🌾', desc: '+30% еды' },
   { id: 'saw',     name: 'Пилорамы',        icon: '🪵', desc: '+30% дерева' },
   { id: 'mint',    name: 'Монетный двор',   icon: '💰', desc: '+30% золота' },
   { id: 'acad',    name: 'Академия',        icon: '📚', desc: '+30% науки' },
-  { id: 'wallaw',  name: 'Закон стен',      icon: '🧱', desc: '+6 защиты города' },
+  { id: 'wallaw',  name: 'Закон стен',      icon: '🧱', desc: '+6 защиты городов' },
   { id: 'roads',   name: 'Каменные дороги', icon: '🛣', desc: '+1 движение войск' },
-  { id: 'trade',   name: 'Торговый союз',   icon: '🤝', desc: '+3 золота за каждый пакт' },
+  { id: 'trade',   name: 'Торговый союз',   icon: '🤝', desc: '+3 золота за пакт' },
   { id: 'levy',    name: 'Дружина',         icon: '⚔️', desc: 'Войска дешевле на 25%' },
   { id: 'mason',   name: 'Каменотёсы',      icon: '⛏', desc: 'Постройки дешевле на 20%' },
-  { id: 'harvest', name: 'Богатый урожай',  icon: '🌽', desc: '+2 еды за каждую ферму' },
+  { id: 'harvest', name: 'Богатый урожай',  icon: '🌽', desc: '+2 еды за ферму' },
   { id: 'smith',   name: 'Кузнецы',         icon: '🔨', desc: '+2 к атаке войск' },
   { id: 'watch',   name: 'Дозоры',          icon: '👁', desc: '+3 к защите войск' },
-  { id: 'caravan', name: 'Караваны',        icon: '🐫', desc: '+2 золота за каждый рынок' },
+  { id: 'caravan', name: 'Караваны',        icon: '🐫', desc: '+2 золота за рынок' },
   { id: 'scribe',  name: 'Писцы',           icon: '✒️', desc: '+2 науки за библиотеку' },
-  { id: 'herd',    name: 'Скотоводы',       icon: '🐑', desc: '+1 еды за каждую равнину' },
+  { id: 'herd',    name: 'Скотоводы',       icon: '🐑', desc: '+1 еды за равнину' },
   { id: 'miner',   name: 'Рудокопы',        icon: '⛰', desc: '+2 железа за шахту' },
   { id: 'rite',    name: 'Обряд',           icon: '⛩', desc: '+1 настроение соседей' },
   { id: 'tactic',  name: 'Тактика',         icon: '🎯', desc: '+40% урона с холмов' }
@@ -203,10 +263,10 @@ DECREES.forEach(function (d) { DEC_BY_ID[d.id] = d; });
 var EVENTS = [
   { t: 'Караван из-за моря', d: 'Купцы предлагают выбор даров.', o: [
     { l: 'Взять золото', e: 'gold', v: 45 }, { l: 'Взять древесину', e: 'wood', v: 45 }, { l: 'Взять знания', e: 'sci', v: 14 } ] },
-  { t: 'Переселенцы', d: 'К городу подошли семьи и просят земли.', o: [
+  { t: 'Переселенцы', d: 'К колонии подошли семьи и просят земли.', o: [
     { l: 'Принять: +1 население, −12 еды', e: 'pop' }, { l: 'Отправить дальше: +20 золота', e: 'gold', v: 20 } ] },
   { t: 'Лесной пожар', d: 'Горит окраина леса.', o: [
-    { l: 'Тушить: −25 золота', e: 'gold', v: -25 }, { l: 'Пусть горит: −25 дерева, +10 еды (пепел)', e: 'burn' } ] },
+    { l: 'Тушить: −25 золота', e: 'gold', v: -25 }, { l: 'Пусть горит: −25 дерева, +10 еды', e: 'burn' } ] },
   { t: 'Находка руды', d: 'Разведчики нашли жилу.', o: [
     { l: 'Добыть: +12 железа', e: 'iron', v: 12 }, { l: 'Продать: +35 золота', e: 'gold', v: 35 } ] },
   { t: 'Эпидемия', d: 'В городе хворь.', o: [
@@ -220,7 +280,7 @@ var EVENTS = [
   { t: 'Праздник урожая', d: 'Народ хочет гулять.', o: [
     { l: 'Устроить: −20 еды, +2 настроения', e: 'feast' }, { l: 'Отменить: +10 науки', e: 'sci', v: 10 } ] },
   { t: 'Дозор на горизонте', d: 'Замечены чужие отряды.', o: [
-    { l: 'Укрепиться: +6 защиты города', e: 'def', v: 6 }, { l: 'Заплатить: −30 золота, уйдут', e: 'gold', v: -30 } ] },
+    { l: 'Укрепиться: +6 защиты', e: 'def', v: 6 }, { l: 'Заплатить: −30 золота, уйдут', e: 'gold', v: -30 } ] },
   { t: 'Забытый склад', d: 'В подвале нашли запасы.', o: [
     { l: 'Открыть: +30 дерева, +20 еды', e: 'stash' }, { l: 'Продать: +40 золота', e: 'gold', v: 40 } ] },
   { t: 'Мастер-каменщик', d: 'Просит работу и славу.', o: [
@@ -228,8 +288,9 @@ var EVENTS = [
 ];
 
 var LEADERS = [
-  { name: 'Хан Таргун', icon: '🐺', trait: 'warrior', desc: 'Уважает силу. Слабых грабит.' },
-  { name: 'Царица Мира', icon: '🌊', trait: 'trader', desc: 'Ценит золото и договоры.' }
+  { name: 'Хан Таргун', icon: '🐺', trait: 'warrior', color: 0xd24a4a },
+  { name: 'Царица Мира', icon: '🌊', trait: 'trader', color: 0x4aa0d2 },
+  { name: 'Консорциум', icon: '⚙️', trait: 'builder', color: 0xc09a4a }
 ];
 
 var ERAS = [
@@ -238,6 +299,9 @@ var ERAS = [
   { n: 'ЖЕЛЕЗО', sub: 'Железный век', col: '#9fb6cc' },
   { n: 'ПАР',    sub: 'Век пара',     col: '#ffcf6a' }
 ];
+
+var CITY_NAMES = ['Новый Рассвет', 'Северный Вал', 'Тихий Брод', 'Кремень', 'Заря', 'Соляной Мыс',
+  'Красный Лог', 'Ветроград', 'Дальний Пост', 'Ключи', 'Каменка', 'Зелёный Дол'];
 
 /* ---------- helpers ---------- */
 function $(id) { return document.getElementById(id); }
@@ -253,86 +317,134 @@ function hexDist(a, b) { var dq = a.q - b.q, dr = a.r - b.r; return (Math.abs(dq
 function hexToWorld(q, r) { return { x: CFG.HEX * 1.5 * q, z: CFG.HEX * Math.sqrt(3) * (r + q / 2) }; }
 
 /* ---------- карта ---------- */
-function cityHex() { return { q: CFG.CITY_COL, r: CFG.CITY_ROW - Math.floor(CFG.CITY_COL / 2) }; }
-
-function generateMap() {
+function generateMap(S, planet) {
   var tiles = [], map = {};
-  for (var col = 0; col < CFG.W; col++) {
-    for (var row = 0; row < CFG.H; row++) {
+  for (var col = 0; col < S.W; col++) {
+    for (var row = 0; row < S.H; row++) {
       var q = col, r = row - Math.floor(col / 2);
       var t = { q: q, r: r, terr: 'plain', v: Math.random() };
       tiles.push(t); map[hexKey(q, r)] = t;
     }
   }
-  var city = cityHex();
-  function far(t) { return hexDist(t, city) > 2; }
+  var rawStarts = [
+    { col: 1, row: 1, owner: 'me' },
+    { col: S.W - 2, row: 1, owner: 'ai' },
+    { col: 1, row: S.H - 2, owner: 'ai' },
+    { col: S.W - 2, row: S.H - 2, owner: 'ai' }
+  ];
+  var starts = rawStarts.slice(0, 1 + S.rivals).map(function (s) {
+    return { q: s.col, r: s.row - Math.floor(s.col / 2), owner: s.owner };
+  });
+  function farFromStarts(t) {
+    for (var i = 0; i < starts.length; i++) if (hexDist(t, starts[i]) <= 2) return false;
+    return true;
+  }
+  var total = tiles.length;
+  var want = {
+    forest: Math.round(total * planet.w.forest),
+    hills: Math.round(total * planet.w.hills),
+    water: Math.round(total * planet.w.water)
+  };
   function blob(terr, size) {
-    var starts = tiles.filter(far);
-    var cur = pick(starts), placed = 0, guard = 0;
-    while (placed < size && guard++ < 500) {
-      if (cur && cur.terr === 'plain' && !cur.city) { cur.terr = terr; placed++; }
+    var cands = tiles.filter(function (t) { return t.terr === 'plain' && farFromStarts(t); });
+    if (!cands.length) return;
+    var cur = pick(cands), placed = 0, guard = 0;
+    while (placed < size && guard++ < size * 30) {
+      if (cur && cur.terr === 'plain' && farFromStarts(cur)) { cur.terr = terr; placed++; }
       var nbs = NB.map(function (d) { return map[hexKey(cur.q + d[0], cur.r + d[1])]; }).filter(Boolean);
-      cur = (nbs.length && Math.random() < 0.85) ? pick(nbs) : pick(starts);
+      cur = (nbs.length && Math.random() < 0.82) ? pick(nbs) : pick(cands);
     }
   }
-  blob('forest', 24); blob('forest', 12);
-  blob('hills', 12); blob('hills', 8);
-  blob('water', 9);
-  var ct = map[hexKey(city.q, city.r)];
-  ct.terr = 'plain'; ct.city = true;
-  NB.forEach(function (d) {
-    var n = map[hexKey(city.q + d[0], city.r + d[1])];
-    if (n && n.terr === 'water') n.terr = 'plain';
+  blob('forest', want.forest);
+  blob('hills', want.hills);
+  blob('water', want.water);
+  starts.forEach(function (s) {
+    var t = map[hexKey(s.q, s.r)];
+    if (t) { t.terr = 'plain'; t.city = true; }
+    NB.forEach(function (d) {
+      var n = map[hexKey(s.q + d[0], s.r + d[1])];
+      if (n && n.terr === 'water') n.terr = 'plain';
+    });
   });
-  var foeA = { q: 1, r: (CFG.H - 2) - Math.floor(1 / 2) };
-  var foeB = { q: CFG.W - 2, r: 1 - Math.floor((CFG.W - 2) / 2) };
-  [foeA, foeB].forEach(function (f) {
-    var t = map[hexKey(f.q, f.r)];
-    if (t) { t.terr = 'plain'; t.city = 'foe'; }
-  });
-  return { tiles: tiles, map: map, city: city, foes: [foeA, foeB] };
+  return { tiles: tiles, map: map, starts: starts, planet: planet, W: S.W, H: S.H };
 }
 
 /* ---------- состояние ---------- */
 var G = null;
 
-function newGame() {
-  var m = generateMap();
-  G = {
-    turn: 1, era: 1, eraStart: 1, eraProg: 0,
-    res: { food: 30, wood: 45, gold: 30, sci: 0, iron: 0 },
-    pop: 1, foodStore: 0,
-    cityHp: 20, cityMaxBonus: 0,
-    slots: [],
-    units: [],
-    raiders: [],
-    decrees: [],
-    wb: {}, aw: { pyramids: 0, library: 0, colosseum: 0 },
-    ai: [
-      { name: LEADERS[0].name, icon: LEADERS[0].icon, trait: 'warrior', mood: 5, power: 1, peace: 0, gold: 0 },
-      { name: LEADERS[1].name, icon: LEADERS[1].icon, trait: 'trader', mood: 5, power: 1, peace: 0, gold: 0 }
-    ],
-    log: [], over: false, paused: false,
-    map: m, modalQ: [], nextEvent: 4, nextDecree: 5,
-    raidTimer: 6, spawned: 0
+function makeCity(start, owner, aiIdx, name, capital) {
+  var c = {
+    id: 0, q: start.q, r: start.r, owner: owner, aiIdx: aiIdx,
+    name: name, capital: !!capital, pop: 1, hp: 20,
+    slots: [], maxSlots: capital ? 8 : 4
   };
-  for (var i = 0; i < 8; i++) G.slots.push({ type: null, lvl: 0 });
-  G.units.push(makeUnit('inf', cityHex().q, cityHex().r - 1));
-  log('Эпоха началась. Строй город и переживи 40 ходов.');
+  for (var i = 0; i < 8; i++) c.slots.push({ type: null, lvl: 0 });
+  return c;
+}
+
+function newGame(opts) {
+  opts = opts || {};
+  var size = opts.size || 'M';
+  var planetIdx = opts.planetIdx || 0;
+  var planet = PLANETS[planetIdx];
+  var S = MAP_SIZES[size];
+  var m = generateMap(S, planet);
+  G = {
+    size: size, planetIdx: planetIdx, planetCount: PLANETS.length,
+    relics: opts.relics || [], relicIds: {}, promo: !!opts.promo,
+    turn: 1, era: 1, eraStart: 1, eraProg: 0,
+    res: { food: 40, wood: 60, gold: 40, sci: 0, iron: 0 },
+    cities: [], units: [], raiders: [], ships: [],
+    roads: {}, imp: {},
+    fog: { explored: {}, visible: {} },
+    decrees: [], wb: {}, aw: {},
+    ai: [], log: [], over: false, modalQ: [], selectedCity: 0,
+    map: m, hintShown: 0
+  };
+  G.relics.forEach(function (id) { G.relicIds[id] = 1; });
+  if (G.relicIds.vault) G.res.gold += 150;
+
+  var names = shuffle(CITY_NAMES);
+  var meStart = m.starts[0];
+  var cap = makeCity(meStart, 'me', -1, 'Столица', true);
+  cap.id = G.cities.length; G.cities.push(cap);
+
+  m.starts.slice(1).forEach(function (s, i) {
+    var L = LEADERS[i % LEADERS.length];
+    G.ai.push({
+      name: L.name, icon: L.icon, trait: L.trait, color: L.color,
+      mood: 5, power: 1, peace: 0, gold: 0, defeated: false
+    });
+    var c = makeCity(s, 'ai', i, L.name.split(' ')[0] + ' · ' + names[i % names.length], false);
+    c.id = G.cities.length; G.cities.push(c);
+  });
+
+  G.units.push(makeUnit('inf', meStart.q, meStart.r - 1));
+  G.units.push(makeUnit('settler', meStart.q + 1, meStart.r - 1));
+  G.units.forEach(function (u) { u.mp = 0; });
+
+  log('Высадка на ' + planet.name + '. Карта ' + size + '.');
+  computeFog();
   return G;
 }
 
 function log(s) {
+  if (!G) return;
   G.log.unshift('Х' + G.turn + ' · ' + s);
   if (G.log.length > 40) G.log.pop();
 }
 
+function planet() { return PLANETS[G.planetIdx]; }
+function myCities() { return G.cities.filter(function (c) { return c.owner === 'me'; }); }
+function aiCities() { return G.cities.filter(function (c) { return c.owner === 'ai' && !G.ai[c.aiIdx].defeated; }); }
+
 /* ---------- three ---------- */
-var renderer, scene, camera, raycaster = null, clock = 0;
+var renderer, scene, camera, raycaster = null, clock = 0, lastT = 0;
 var camTarget = new THREE.Vector3(0, 0, 0);
-var camZoom = 1, camBase = 30;
-var tileMeshes = [], tileGroup = null, decorGroup = null, cityGroup = null, foeGroups = [], unitGroup = null, fxGroup = null;
-var waterMats = [], labelEls = {};
+var camZoom = 1, camBase = 14;
+var tileMeshes = [], tileGroup = null, decorGroup = null, cityGroup = null, unitGroup = null, impGroup = null;
+var fogDark = null, fogDim = null, waterMats = [], labelEls = {};
+var MAT = {};
 
 function initThree() {
   renderer = new THREE.WebGLRenderer({ canvas: $('c'), antialias: true, alpha: true });
@@ -343,21 +455,20 @@ function initThree() {
   renderer.setClearColor(0x000000, 0);
 
   scene = new THREE.Scene();
-  scene.fog = new THREE.Fog(0x0b1424, 70, 150);
+  scene.fog = new THREE.Fog(0x0b1424, 80, 170);
 
-  camera = new THREE.OrthographicCamera(-20, 20, 20, -20, 0.1, 600);
-  camera.position.set(34, 42, 34);
+  camera = new THREE.OrthographicCamera(-20, 20, 20, -20, 0.1, 700);
+  camera.position.set(40, 50, 40);
   camera.lookAt(0, 0, 0);
 
-  var hemi = new THREE.HemisphereLight(0xa9c8ff, 0x24301e, 0.62);
-  scene.add(hemi);
+  scene.add(new THREE.HemisphereLight(0xa9c8ff, 0x24301e, 0.62));
   var sun = new THREE.DirectionalLight(0xffe9c2, 1.06);
   sun.position.set(28, 46, 16);
   sun.castShadow = true;
   sun.shadow.mapSize.width = 1024;
   sun.shadow.mapSize.height = 1024;
   var sc = sun.shadow.camera;
-  sc.left = -34; sc.right = 34; sc.top = 34; sc.bottom = -34; sc.near = 1; sc.far = 140;
+  sc.left = -40; sc.right = 40; sc.top = 40; sc.bottom = -40; sc.near = 1; sc.far = 160;
   sun.shadow.bias = -0.0012;
   scene.add(sun);
   scene.add(new THREE.AmbientLight(0x3a4f6e, 0.28));
@@ -369,8 +480,7 @@ function initThree() {
 
 function onResize() {
   if (!renderer) return;
-  var w = window.innerWidth, h = window.innerHeight;
-  renderer.setSize(w, h, false);
+  renderer.setSize(window.innerWidth, window.innerHeight, false);
   fitCamera();
 }
 
@@ -385,30 +495,29 @@ function fitCamera() {
   camera.updateProjectionMatrix();
 }
 
-function render() {
+function render(now) {
   requestAnimationFrame(render);
-  clock += 0.016;
-  if (waterMats.length) {
-    for (var i = 0; i < waterMats.length; i++) {
-      var mm = waterMats[i];
-      mm.emissiveIntensity = 0.22 + 0.12 * Math.sin(clock * 1.6 + i);
-    }
+  var dt = Math.min(0.05, ((now || 0) - lastT) / 1000 || 0.016);
+  lastT = now || 0;
+  clock += dt;
+  for (var i = 0; i < waterMats.length; i++) {
+    waterMats[i].emissiveIntensity = 0.22 + 0.12 * Math.sin(clock * 1.6 + i);
   }
-  if (cityGroup) cityGroup.position.y = Math.sin(clock * 1.2) * 0.02;
-  if (scene.userData.dust) scene.userData.dust.rotation.y = clock * 0.01;
+  tickUnits(dt);
+  if (G && G.map) updateLabels();
   camera.lookAt(camTarget);
-  updateLabels();
   renderer.render(scene, camera);
 }
 
-/* ---------- камера: перетаскивание и зум ---------- */
-var drag = null, pointers = {};
+/* ---------- камера ---------- */
+var drag = null, pointers = {}, pinchD = 0;
+
 function setupControls() {
   var c = $('c');
   c.addEventListener('pointerdown', function (e) {
     pointers[e.pointerId] = { x: e.clientX, y: e.clientY };
     if (Object.keys(pointers).length === 1) drag = { x: e.clientX, y: e.clientY, moved: 0, t: Date.now() };
-    c.setPointerCapture(e.pointerId);
+    try { c.setPointerCapture(e.pointerId); } catch (err) { }
   });
   c.addEventListener('pointermove', function (e) {
     if (!pointers[e.pointerId]) return;
@@ -419,53 +528,54 @@ function setupControls() {
       var ids = Object.keys(pointers);
       var a = pointers[ids[0]], b = pointers[ids[1]];
       var d = Math.hypot(a.x - b.x, a.y - b.y);
-      if (pinchD) camZoom = clamp(camZoom * (d / pinchD), 0.6, 2.6);
+      if (pinchD) camZoom = clamp(camZoom * (d / pinchD), 0.55, 3);
       pinchD = d; fitCamera();
       return;
     }
     if (drag) {
       var dx = e.clientX - prev.x, dy = e.clientY - prev.y;
       drag.moved += Math.abs(dx) + Math.abs(dy);
-      var k = 0.045 / camZoom * (window.innerHeight / 700);
+      var k = 0.05 / camZoom * (window.innerHeight / 700);
       camTarget.x -= (dx * 0.7 + dy * 0.7) * k;
       camTarget.z -= (dy * 0.7 - dx * 0.7) * k;
-      camTarget.x = clamp(camTarget.x, -26, 26);
-      camTarget.z = clamp(camTarget.z, -22, 22);
+      camTarget.x = clamp(camTarget.x, -40, 40);
+      camTarget.z = clamp(camTarget.z, -40, 40);
     }
   });
   function up(e) {
     if (pointers[e.pointerId]) delete pointers[e.pointerId];
     if (Object.keys(pointers).length < 2) pinchD = 0;
-    if (drag && drag.moved < 12 && Date.now() - drag.t < 600) {
-      handleTap(e.clientX, e.clientY);
-    }
+    if (drag && drag.moved < 12 && Date.now() - drag.t < 600) handleTap(e.clientX, e.clientY);
     if (Object.keys(pointers).length === 0) drag = null;
   }
   c.addEventListener('pointerup', up);
   c.addEventListener('pointercancel', up);
   c.addEventListener('wheel', function (e) {
     e.preventDefault();
-    camZoom = clamp(camZoom * (e.deltaY > 0 ? 0.92 : 1.08), 0.6, 2.6);
+    camZoom = clamp(camZoom * (e.deltaY > 0 ? 0.92 : 1.08), 0.55, 3);
     fitCamera();
   }, { passive: false });
 }
-var pinchD = 0;
 
 function refreshCameraBase() {
   camTarget.set(0, 0, 0);
-  camBase = 13.6;
+  camBase = 7.5 + G.map.W * 0.55;
   fitCamera();
 }
 /* ================= ЭПОХИ — мир ================= */
-var MAT = {};
+var BUILD_COLOR = {
+  farm: 0xd8c060, sawmill: 0x9a6b3f, market: 0xe0a83a, library: 0x5a8fd8,
+  mine: 0x8a8a96, barracks: 0xb05a4a, walls: 0x9aa0aa, temple: 0xb07ad0, port: 0x3fa0c0
+};
 
 function initMaterials() {
+  var pal = planet().pal;
+  waterMats = [];
   MAT.tile = {};
   ['plain', 'forest', 'hills', 'water'].forEach(function (k) {
-    var T = TERRAIN[k];
-    var side = new THREE.MeshStandardMaterial({ color: T.side, roughness: 0.95, metalness: 0.02, flatShading: true });
+    var side = new THREE.MeshStandardMaterial({ color: pal[k][1], roughness: 0.95, metalness: 0.02, flatShading: true });
     var top = new THREE.MeshStandardMaterial({
-      color: T.top, roughness: k === 'water' ? 0.35 : 0.9,
+      color: pal[k][0], roughness: k === 'water' ? 0.35 : 0.9,
       metalness: k === 'water' ? 0.35 : 0.03, flatShading: true,
       emissive: k === 'water' ? new THREE.Color(0x1c5aa0) : new THREE.Color(0x000000),
       emissiveIntensity: 0.2
@@ -473,78 +583,45 @@ function initMaterials() {
     if (k === 'water') waterMats.push(top);
     MAT.tile[k] = [side, top, top];
   });
-  MAT.tree = new THREE.MeshStandardMaterial({ color: 0x2f6b34, roughness: 0.9, flatShading: true });
+  MAT.tree = new THREE.MeshStandardMaterial({ color: G.planetIdx === 1 ? 0x2f5560 : (G.planetIdx === 2 ? 0x3a2418 : 0x2f6b34), roughness: 0.9, flatShading: true });
   MAT.trunk = new THREE.MeshStandardMaterial({ color: 0x4a3524, roughness: 1 });
   MAT.rock = new THREE.MeshStandardMaterial({ color: 0x655f52, roughness: 1, flatShading: true });
-  MAT.road = new THREE.MeshStandardMaterial({ color: 0x5a5346, roughness: 1 });
   MAT.gold = new THREE.MeshStandardMaterial({ color: 0xffcf6a, emissive: 0x6a4a00, emissiveIntensity: 0.7, roughness: 0.4, metalness: 0.6 });
-  MAT.wall = new THREE.MeshStandardMaterial({ color: 0x9aa0aa, roughness: 0.9, flatShading: true });
+  MAT.fogDark = new THREE.MeshBasicMaterial({ color: 0x05080f });
+  MAT.fogDim = new THREE.MeshBasicMaterial({ color: 0x05080f, transparent: true, opacity: 0.34, depthWrite: false });
 }
-
-var BUILD_COLOR = {
-  farm: 0xd8c060, sawmill: 0x9a6b3f, market: 0xe0a83a, library: 0x5a8fd8,
-  mine: 0x8a8a96, barracks: 0xb05a4a, walls: 0x9aa0aa, temple: 0xb07ad0
-};
 
 function clearGroup(g) {
   if (!g) return;
   scene.remove(g);
   g.traverse(function (o) {
-    if (o.geometry && !o.geometry.__shared) o.geometry.dispose();
-    if (o.material) {
-      if (Array.isArray(o.material)) o.material.forEach(function (m) { if (!m.__shared) m.dispose(); });
-      else if (!o.material.__shared) o.material.dispose();
-    }
+    if (o.geometry) o.geometry.dispose();
+    if (o.material && !Array.isArray(o.material)) { if (o.material !== MAT.gold) o.material.dispose(); }
   });
 }
 
-function buildWorld() {
-  if (tileGroup) clearGroup(tileGroup);
-  if (decorGroup) clearGroup(decorGroup);
-  if (cityGroup) clearGroup(cityGroup);
-  foeGroups.forEach(clearGroup); foeGroups = [];
-  tileMeshes = [];
-  waterMats = [];
+function tileTopY(t) { return TERRAIN[t.terr].h * (0.9 + t.v * 0.25) - 0.55; }
 
-  var map = G.map;
-  var center = hexToWorld(map.city.q, map.city.r);
+function buildWorld() {
+  [tileGroup, decorGroup, cityGroup, unitGroup, impGroup].forEach(function (g) { if (g) clearGroup(g); });
+  tileMeshes = [];
+  fogDark = null; fogDim = null;
+
+  var center = hexToWorld(G.map.starts[0].q, G.map.starts[0].r);
+  G.worldCenter = center;
 
   tileGroup = new THREE.Group();
   decorGroup = new THREE.Group();
-  scene.add(tileGroup); scene.add(decorGroup);
+  cityGroup = new THREE.Group();
+  impGroup = new THREE.Group();
+  scene.add(tileGroup); scene.add(decorGroup); scene.add(cityGroup); scene.add(impGroup);
 
-  var base = new THREE.Mesh(
-    new THREE.PlaneGeometry(140, 140),
-    new THREE.MeshStandardMaterial({ color: 0x0d1626, roughness: 1 })
-  );
-  base.rotation.x = -Math.PI / 2; base.position.y = -0.65; base.receiveShadow = true;
+  var base = new THREE.Mesh(new THREE.PlaneGeometry(200, 200), new THREE.MeshStandardMaterial({ color: 0x0d1626, roughness: 1 }));
+  base.rotation.x = -Math.PI / 2; base.position.y = -0.66; base.receiveShadow = true;
   tileGroup.add(base);
 
-  var shadowTex = makeRadialTex('rgba(0,0,0,0.55)', 'rgba(0,0,0,0)');
-  var shadowPlane = new THREE.Mesh(
-    new THREE.PlaneGeometry(62, 52),
-    new THREE.MeshBasicMaterial({ map: shadowTex, transparent: true, depthWrite: false })
-  );
-  shadowPlane.rotation.x = -Math.PI / 2; shadowPlane.position.y = -0.58;
-  tileGroup.add(shadowPlane);
-
-  if (!scene.userData.dust) {
-    var dustGeo = new THREE.BufferGeometry();
-    var pts = new Float32Array(260 * 3);
-    for (var i = 0; i < 260; i++) {
-      pts[i * 3] = rnd(-30, 30); pts[i * 3 + 1] = rnd(2, 22); pts[i * 3 + 2] = rnd(-26, 26);
-    }
-    dustGeo.setAttribute('position', new THREE.BufferAttribute(pts, 3));
-    var dust = new THREE.Points(dustGeo, new THREE.PointsMaterial({
-      color: 0x9fc8ff, size: 0.16, transparent: true, opacity: 0.5, depthWrite: false,
-      blending: THREE.AdditiveBlending
-    }));
-    dust.userData.dust = 1;
-    scene.add(dust); scene.userData.dust = dust;
-  }
-
   var hexGeoCache = {};
-  map.tiles.forEach(function (t) {
+  G.map.tiles.forEach(function (t) {
     var T = TERRAIN[t.terr];
     var h = T.h * (0.9 + t.v * 0.25);
     var key = t.terr + '|' + h.toFixed(2);
@@ -559,37 +636,69 @@ function buildWorld() {
     tileMeshes.push(m);
   });
 
+  buildFogMeshes(center);
   buildDecor(center);
-  buildCity(center);
-  buildFoes(center);
+  buildCities(center);
+  buildImprovements(center);
   syncUnits();
   refreshCameraBase();
 }
 
+/* ---------- туман войны ---------- */
+function buildFogMeshes(center) {
+  var geo = new THREE.CylinderGeometry(CFG.HEX * 0.955, CFG.HEX * 0.955, 0.14, 6, 1);
+  fogDark = new THREE.InstancedMesh(geo, MAT.fogDark, G.map.tiles.length);
+  fogDim = new THREE.InstancedMesh(geo, MAT.fogDim, G.map.tiles.length);
+  fogDark.count = 0; fogDim.count = 0;
+  fogDark.frustumCulled = false; fogDim.frustumCulled = false;
+  tileGroup.add(fogDark); tileGroup.add(fogDim);
+  updateFogMeshes();
+}
+
+function updateFogMeshes() {
+  if (!fogDark) return;
+  var center = G.worldCenter;
+  var mtx = new THREE.Matrix4(), q = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), Math.PI / 6);
+  var pos = new THREE.Vector3(), sc = new THREE.Vector3(1, 1, 1);
+  var nd = 0, nm = 0;
+  G.map.tiles.forEach(function (t) {
+    var k = hexKey(t.q, t.r);
+    var ex = G.fog.explored[k], vis = G.fog.visible[k];
+    if (ex && vis) return;
+    var w = hexToWorld(t.q, t.r);
+    pos.set(w.x - center.x, tileTopY(t) + 0.08, w.z - center.z);
+    mtx.compose(pos, q, sc);
+    if (!ex) { fogDark.setMatrixAt(nd++, mtx); }
+    else { fogDim.setMatrixAt(nm++, mtx); }
+  });
+  fogDark.count = nd; fogDim.count = nm;
+  fogDark.instanceMatrix.needsUpdate = true; fogDim.instanceMatrix.needsUpdate = true;
+}
+
+/* ---------- декор ---------- */
 function buildDecor(center) {
   var forests = [], hills = [];
   G.map.tiles.forEach(function (t) {
     if (t.terr === 'forest') forests.push(t);
     if (t.terr === 'hills') hills.push(t);
   });
-
   var treeGeo = new THREE.ConeGeometry(0.62, 2.0, 6);
   var trunkGeo = new THREE.CylinderGeometry(0.09, 0.11, 0.45, 5);
-  var trees = new THREE.InstancedMesh(treeGeo, MAT.tree, Math.max(1, forests.length * 2));
-  var trunks = new THREE.InstancedMesh(trunkGeo, MAT.trunk, Math.max(1, forests.length * 2));
-  trees.count = forests.length * 2; trunks.count = forests.length * 2;
+  var n = forests.length * 2;
+  var trees = new THREE.InstancedMesh(treeGeo, MAT.tree, Math.max(1, n));
+  var trunks = new THREE.InstancedMesh(trunkGeo, MAT.trunk, Math.max(1, n));
+  trees.count = n; trunks.count = n;
   var mtx = new THREE.Matrix4(), q = new THREE.Quaternion(), pos = new THREE.Vector3(), sc = new THREE.Vector3();
   var idx = 0;
   forests.forEach(function (t) {
     var w = hexToWorld(t.q, t.r);
+    var y = tileTopY(t);
     for (var k = 0; k < 2; k++) {
-      var ox = rnd(-0.7, 0.7), oz = rnd(-0.7, 0.7), s = rnd(0.75, 1.15);
-      var y = TERRAIN.forest.h * (0.9 + t.v * 0.25) - 0.55;
-      pos.set(w.x - center.x + ox, y + 0.45 * s, w.z - center.z + oz);
+      var s = rnd(0.75, 1.15);
+      pos.set(w.x - center.x + rnd(-0.7, 0.7), y + 1.0 * s, w.z - center.z + rnd(-0.7, 0.7));
       sc.set(s, s, s); q.setFromAxisAngle(new THREE.Vector3(0, 1, 0), rnd(0, 6.28));
       mtx.compose(pos, q, sc); trees.setMatrixAt(idx, mtx);
-      pos.y = y + 0.22 * s;
-      mtx.compose(pos, q, sc); trunks.setMatrixAt(idx, mtx);
+      pos.y = y + 0.22 * s; mtx.compose(pos, q, sc); trunks.setMatrixAt(idx, mtx);
       idx++;
     }
   });
@@ -603,130 +712,205 @@ function buildDecor(center) {
   var ri2 = 0;
   hills.forEach(function (t) {
     var w = hexToWorld(t.q, t.r);
-    var y = TERRAIN.hills.h * (0.9 + t.v * 0.25) - 0.55;
-    for (var k = 0; k < 1; k++) {
-      var s = rnd(0.8, 1.3);
-      pos.set(w.x - center.x + rnd(-0.4, 0.4), y + 0.45 * s, w.z - center.z + rnd(-0.4, 0.4));
-      sc.set(s, s * rnd(0.8, 1.4), s); q.setFromAxisAngle(new THREE.Vector3(0, 1, 0), rnd(0, 6.28));
-      mtx.compose(pos, q, sc); rocks.setMatrixAt(ri2++, mtx);
-    }
+    var s = rnd(0.85, 1.3);
+    pos.set(w.x - center.x + rnd(-0.35, 0.35), tileTopY(t) + 0.45 * s, w.z - center.z + rnd(-0.35, 0.35));
+    sc.set(s, s * rnd(0.8, 1.3), s); q.setFromAxisAngle(new THREE.Vector3(0, 1, 0), rnd(0, 6.28));
+    mtx.compose(pos, q, sc); rocks.setMatrixAt(ri2++, mtx);
   });
   rocks.instanceMatrix.needsUpdate = true;
   rocks.castShadow = true;
   decorGroup.add(rocks);
 }
 
-/* ---------- город игрока ---------- */
-function buildCity(center) {
-  cityGroup = new THREE.Group();
-  var w = hexToWorld(G.map.city.q, G.map.city.r);
-  cityGroup.position.set(w.x - center.x, 0.34, w.z - center.z);
-  cityGroup.scale.setScalar(1.36);
-  scene.add(cityGroup);
-
-  var disc = new THREE.Mesh(new THREE.CircleGeometry(3.0, 36), new THREE.MeshStandardMaterial({ color: 0x30364a, roughness: 0.95 }));
-  disc.rotation.x = -Math.PI / 2; disc.receiveShadow = true;
-  cityGroup.add(disc);
-
-  var ring = new THREE.Mesh(new THREE.TorusGeometry(3.02, 0.07, 6, 48), MAT.gold);
-  ring.rotation.x = -Math.PI / 2; ring.position.y = 0.02;
-  cityGroup.add(ring);
-
-  rebuildCityMeshes();
+/* ---------- города ---------- */
+function buildCities(center) {
+  G.cities.forEach(function (c) { buildCityMesh(c, center); });
 }
 
-function rebuildCityMeshes() {
-  if (!cityGroup) return;
-  for (var i = cityGroup.children.length - 1; i >= 0; i--) {
-    var ch = cityGroup.children[i];
-    if (ch.userData.dyn) { cityGroup.remove(ch); if (ch.geometry) ch.geometry.dispose(); }
+function buildCityMesh(c, center) {
+  var g = new THREE.Group();
+  var w = hexToWorld(c.q, c.r);
+  g.position.set(w.x - center.x, 0.34, w.z - center.z);
+  g.scale.setScalar(c.owner === 'me' ? (c.capital ? 1.3 : 1.0) : 1.15);
+  g.userData.cityId = c.id;
+  var mine = c.owner === 'me';
+  var disc = new THREE.Mesh(new THREE.CircleGeometry(mine ? 3.0 : 2.2, 32),
+    new THREE.MeshStandardMaterial({ color: mine ? 0x30364a : 0x3a2530, roughness: 0.95 }));
+  disc.rotation.x = -Math.PI / 2; disc.receiveShadow = true;
+  g.add(disc);
+  var ring = new THREE.Mesh(new THREE.TorusGeometry(mine ? 3.02 : 2.22, 0.07, 6, 40),
+    mine ? MAT.gold : new THREE.MeshStandardMaterial({ color: 0xff7a6a, emissive: 0x401010, emissiveIntensity: 0.6 }));
+  ring.rotation.x = -Math.PI / 2; ring.position.y = 0.02;
+  g.add(ring);
+  cityGroup.add(g);
+  c.mesh = g;
+  if (mine) rebuildCityMesh(c);
+}
+
+function rebuildCityMesh(c) {
+  if (!c.mesh) return;
+  var g = c.mesh;
+  for (var i = g.children.length - 1; i >= 0; i--) {
+    var ch = g.children[i];
+    if (ch.userData.dyn) { g.remove(ch); if (ch.geometry) ch.geometry.dispose(); }
   }
   var era = G.era;
-  // дворец
-  var palH = 1.1 + era * 0.42;
-  var pal = new THREE.Mesh(
-    new THREE.BoxGeometry(1.55, palH, 1.55),
-    new THREE.MeshStandardMaterial({ color: 0xe8e2d0, roughness: 0.7, emissive: 0x2a2418, emissiveIntensity: 0.35 })
-  );
+  var palH = (c.capital ? 1.1 : 0.85) + era * 0.4;
+  var pal = new THREE.Mesh(new THREE.BoxGeometry(1.55, palH, 1.55),
+    new THREE.MeshStandardMaterial({ color: 0xe8e2d0, roughness: 0.7, emissive: 0x2a2418, emissiveIntensity: 0.35 }));
   pal.position.y = palH / 2; pal.castShadow = true; pal.userData.dyn = 1;
-  cityGroup.add(pal);
+  g.add(pal);
   var roof = new THREE.Mesh(new THREE.ConeGeometry(1.25, 0.7, 4), MAT.gold);
   roof.position.y = palH + 0.35; roof.rotation.y = Math.PI / 4; roof.userData.dyn = 1;
-  cityGroup.add(roof);
+  g.add(roof);
 
-  // 8 слотов
-  for (var s = 0; s < 8; s++) {
-    var ang = (s / 8) * Math.PI * 2 + Math.PI / 8;
+  var slots = c.maxSlots;
+  for (var s = 0; s < slots; s++) {
+    var ang = (s / slots) * Math.PI * 2 + Math.PI / 8;
     var r = 2.15;
     var sx = Math.cos(ang) * r, sz = Math.sin(ang) * r;
-    var slot = G.slots[s];
+    var slot = c.slots[s];
     if (!slot.type) {
-      var pad = new THREE.Mesh(new THREE.CylinderGeometry(0.52, 0.52, 0.1, 6), new THREE.MeshStandardMaterial({ color: 0x3a4155, roughness: 1 }));
+      var pad = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.5, 0.1, 6), new THREE.MeshStandardMaterial({ color: 0x3a4155, roughness: 1 }));
       pad.position.set(sx, 0.05, sz); pad.rotation.y = Math.PI / 6; pad.userData.dyn = 1;
-      cityGroup.add(pad);
+      g.add(pad);
       continue;
     }
-    var bh = 0.55 + slot.lvl * 0.42;
-    var b = new THREE.Mesh(
-      new THREE.BoxGeometry(0.86, bh, 0.86),
+    var bh = 0.5 + slot.lvl * 0.4;
+    var b = new THREE.Mesh(new THREE.BoxGeometry(0.82, bh, 0.82),
       new THREE.MeshStandardMaterial({
         color: BUILD_COLOR[slot.type], roughness: 0.75,
-        emissive: new THREE.Color(BUILD_COLOR[slot.type]).multiplyScalar(0.28),
-        emissiveIntensity: 0.6
-      })
-    );
+        emissive: new THREE.Color(BUILD_COLOR[slot.type]).multiplyScalar(0.25), emissiveIntensity: 0.55
+      }));
     b.position.set(sx, bh / 2 + 0.08, sz); b.rotation.y = ang; b.castShadow = true; b.userData.dyn = 1;
-    cityGroup.add(b);
-    var cap = new THREE.Mesh(new THREE.ConeGeometry(0.55, 0.42, 4), MAT.gold);
-    cap.position.set(sx, bh + 0.3, sz); cap.rotation.y = ang + Math.PI / 4; cap.userData.dyn = 1;
-    cityGroup.add(cap);
+    g.add(b);
+    var cap = new THREE.Mesh(new THREE.ConeGeometry(0.52, 0.4, 4), MAT.gold);
+    cap.position.set(sx, bh + 0.28, sz); cap.rotation.y = ang + Math.PI / 4; cap.userData.dyn = 1;
+    g.add(cap);
   }
 }
 
-/* ---------- города соседей ---------- */
-function buildFoes(center) {
-  G.map.foes.forEach(function (f, i) {
+function rebuildAIcity(c) {
+  if (!c.mesh) return;
+  var g = c.mesh;
+  for (var i = g.children.length - 1; i >= 0; i--) {
+    var ch = g.children[i];
+    if (ch.userData.dyn) { g.remove(ch); if (ch.geometry) ch.geometry.dispose(); }
+  }
+  var ai = G.ai[c.aiIdx];
+  var h = 1.0 + G.era * 0.4 + ai.power * 0.04;
+  var tower = new THREE.Mesh(new THREE.BoxGeometry(1.2, h, 1.2),
+    new THREE.MeshStandardMaterial({ color: ai.color, roughness: 0.8, emissive: 0x200808, emissiveIntensity: 0.5 }));
+  tower.position.y = h / 2; tower.castShadow = true; tower.userData.dyn = 1;
+  g.add(tower);
+  for (var k = 0; k < 3; k++) {
+    var a = k * 2.1;
+    var sh = 0.6 + G.era * 0.2;
+    var side = new THREE.Mesh(new THREE.BoxGeometry(0.6, sh, 0.6),
+      new THREE.MeshStandardMaterial({ color: ai.color, roughness: 0.9 }));
+    side.position.set(Math.cos(a) * 1.15, sh / 2, Math.sin(a) * 1.15); side.castShadow = true; side.userData.dyn = 1;
+    g.add(side);
+  }
+}
+
+/* ---------- улучшения ---------- */
+function buildImprovements(center) {
+  if (!impGroup) return;
+  for (var i = impGroup.children.length - 1; i >= 0; i--) {
+    var ch = impGroup.children[i];
+    impGroup.remove(ch);
+    if (ch.geometry) ch.geometry.dispose();
+  }
+  Object.keys(G.imp).forEach(function (key) {
+    var imp = G.imp[key];
+    var parts = key.split(',');
+    var t = G.map.map[key];
+    if (!t) return;
+    var w = hexToWorld(t.q, t.r);
+    var y = tileTopY(t);
     var g = new THREE.Group();
-    var w = hexToWorld(f.q, f.r);
-    g.position.set(w.x - center.x, 0.34, w.z - center.z);
-    var disc = new THREE.Mesh(new THREE.CircleGeometry(1.9, 24), new THREE.MeshStandardMaterial({ color: 0x3a2530, roughness: 1 }));
-    disc.rotation.x = -Math.PI / 2; g.add(disc);
-    var h = 1.0 + G.era * 0.42 + G.ai[i].power * 0.05;
-    var tower = new THREE.Mesh(
-      new THREE.BoxGeometry(1.2, h, 1.2),
-      new THREE.MeshStandardMaterial({ color: 0x7a4a52, roughness: 0.8, emissive: 0x300a10, emissiveIntensity: 0.6 })
-    );
-    tower.position.y = h / 2; tower.castShadow = true; g.add(tower);
-    for (var k = 0; k < 3; k++) {
-      var a = k * 2.1;
-      var sh = 0.6 + G.era * 0.22;
-      var side = new THREE.Mesh(new THREE.BoxGeometry(0.6, sh, 0.6), new THREE.MeshStandardMaterial({ color: 0x6a4048, roughness: 0.9 }));
-      side.position.set(Math.cos(a) * 1.15, sh / 2, Math.sin(a) * 1.15); side.castShadow = true;
-      g.add(side);
+    g.position.set(w.x - center.x, y, w.z - center.z);
+    if (imp.type === 'road') {
+      var road = new THREE.Mesh(new THREE.BoxGeometry(1.9, 0.06, 0.42), new THREE.MeshStandardMaterial({ color: 0x6a6252, roughness: 1 }));
+      road.rotation.y = Math.PI / 6; g.add(road);
+    } else if (imp.type === 'farm') {
+      var field = new THREE.Mesh(new THREE.CylinderGeometry(0.72, 0.72, 0.06, 6), new THREE.MeshStandardMaterial({ color: 0xd8c060, roughness: 0.9 }));
+      field.rotation.y = Math.PI / 6; field.position.y = 0.05; g.add(field);
+      var barn = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.26, 0.3), new THREE.MeshStandardMaterial({ color: 0xb06a3a, roughness: 0.9 }));
+      barn.position.set(0.35, 0.16, 0.3); barn.castShadow = true; g.add(barn);
+    } else if (imp.type === 'sawmill') {
+      var box = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.3, 0.42), new THREE.MeshStandardMaterial({ color: 0x8a5a34, roughness: 0.9 }));
+      box.position.y = 0.18; box.castShadow = true; g.add(box);
+      var log = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.07, 0.5, 6), new THREE.MeshStandardMaterial({ color: 0x6a4a2a, roughness: 1 }));
+      log.rotation.z = Math.PI / 2; log.position.set(0.42, 0.1, 0.2); g.add(log);
+    } else if (imp.type === 'mine') {
+      var hut = new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.28, 0.4), new THREE.MeshStandardMaterial({ color: 0x7a7a86, roughness: 0.95 }));
+      hut.position.y = 0.17; hut.castShadow = true; g.add(hut);
+      var shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, 0.06, 8), new THREE.MeshStandardMaterial({ color: 0x14161c }));
+      shaft.position.set(-0.4, 0.03, 0.2); g.add(shaft);
     }
-    scene.add(g);
-    foeGroups.push(g);
+    impGroup.add(g);
   });
 }
 
 /* ---------- юниты ---------- */
 function unitMesh(u) {
   var g = new THREE.Group();
-  var col = u.side === 'me' ? 0x4a90e2 : 0xd24a4a;
-  var body = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.34, 0.42, 0.55, 8),
-    new THREE.MeshStandardMaterial({ color: col, roughness: 0.6, metalness: 0.25, emissive: new THREE.Color(col).multiplyScalar(0.2), emissiveIntensity: 0.5 })
-  );
-  body.position.y = 0.28; body.castShadow = true; g.add(body);
-  var head = new THREE.Mesh(new THREE.SphereGeometry(0.22, 10, 8), new THREE.MeshStandardMaterial({ color: 0xf0e2c8, roughness: 0.8 }));
-  head.position.y = 0.68; g.add(head);
-  var tip = new THREE.Mesh(new THREE.ConeGeometry(0.1, 0.34, 5), MAT.gold);
-  tip.position.y = 0.95; g.add(tip);
-  var bg = new THREE.Mesh(new THREE.PlaneGeometry(0.95, 0.13), new THREE.MeshBasicMaterial({ color: 0x101820 }));
-  bg.position.y = 1.16; g.add(bg);
-  var fg = new THREE.Mesh(new THREE.PlaneGeometry(0.95, 0.13), new THREE.MeshBasicMaterial({ color: u.side === 'me' ? 0x66e08a : 0xff7a6a }));
-  fg.position.y = 1.16; fg.position.z = 0.01; g.add(fg);
+  var col = u.side === 'me' ? (u.type === 'settler' ? 0x62c07a : (u.type === 'scout' ? 0x9ad0ff : 0x4a90e2)) : 0xd24a4a;
+  var bodyMat = new THREE.MeshStandardMaterial({ color: col, roughness: 0.7, metalness: 0.15 });
+  var legMat = new THREE.MeshStandardMaterial({ color: 0x2a3446, roughness: 0.95 });
+  var skinMat = new THREE.MeshStandardMaterial({ color: 0xf0d2b0, roughness: 0.95 });
+
+  var torso = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.32, 0.19), bodyMat);
+  torso.position.y = 0.52; torso.castShadow = true; g.add(torso);
+  var head = new THREE.Mesh(new THREE.SphereGeometry(0.12, 10, 8), skinMat);
+  head.position.y = 0.78; head.castShadow = true; g.add(head);
+  var helm = new THREE.Mesh(new THREE.SphereGeometry(0.13, 10, 6, 0, Math.PI * 2, 0, Math.PI / 2), bodyMat);
+  helm.position.y = 0.8; g.add(helm);
+
+  var legL = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.3, 0.09), legMat);
+  legL.position.set(-0.07, 0.2, 0); legL.castShadow = true; g.add(legL);
+  var legR = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.3, 0.09), legMat);
+  legR.position.set(0.07, 0.2, 0); legR.castShadow = true; g.add(legR);
+  var armL = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.26, 0.07), bodyMat);
+  armL.position.set(-0.17, 0.52, 0); g.add(armL);
+  var armR = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.26, 0.07), bodyMat);
+  armR.position.set(0.17, 0.52, 0); g.add(armR);
+
+  if (u.type === 'settler') {
+    var pack = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.22, 0.14), new THREE.MeshStandardMaterial({ color: 0x8a6a3a, roughness: 1 }));
+    pack.position.set(0, 0.55, -0.16); g.add(pack);
+  } else if (u.type === 'arch') {
+    var bow = new THREE.Mesh(new THREE.TorusGeometry(0.12, 0.02, 6, 10, Math.PI), new THREE.MeshStandardMaterial({ color: 0x8a5a2a }));
+    bow.position.set(0.22, 0.52, 0.05); bow.rotation.y = Math.PI / 2; g.add(bow);
+  } else {
+    var spear = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.015, 0.7, 5), new THREE.MeshStandardMaterial({ color: 0x9a8a6a }));
+    spear.position.set(0.22, 0.6, 0); spear.rotation.z = 0.15; g.add(spear);
+  }
+
+  var bg = new THREE.Mesh(new THREE.PlaneGeometry(0.95, 0.12), new THREE.MeshBasicMaterial({ color: 0x101820 }));
+  bg.position.y = 1.05; g.add(bg);
+  var fg = new THREE.Mesh(new THREE.PlaneGeometry(0.95, 0.12), new THREE.MeshBasicMaterial({ color: u.side === 'me' ? 0x66e08a : 0xff7a6a }));
+  fg.position.set(0, 1.05, 0.01); g.add(fg);
   g.userData.bar = fg;
+  g.userData.parts = { legL: legL, legR: legR, armL: armL, armR: armR, torso: torso };
+  return g;
+}
+
+function shipMesh(s) {
+  var g = new THREE.Group();
+  var hull = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.2, 0.36),
+    new THREE.MeshStandardMaterial({ color: 0x6a4a2a, roughness: 0.9 }));
+  hull.position.y = 0.12; hull.castShadow = true; g.add(hull);
+  var deck = new THREE.Mesh(new THREE.BoxGeometry(0.6, 0.06, 0.3), new THREE.MeshStandardMaterial({ color: 0x9a7a4a }));
+  deck.position.y = 0.24; g.add(deck);
+  var mast = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.75, 5), new THREE.MeshStandardMaterial({ color: 0x8a6a3a }));
+  mast.position.y = 0.6; g.add(mast);
+  var sail = new THREE.Mesh(new THREE.PlaneGeometry(0.5, 0.42),
+    new THREE.MeshStandardMaterial({ color: 0xf0ead8, roughness: 0.9, side: THREE.DoubleSide }));
+  sail.position.set(0.06, 0.66, 0); g.add(sail);
+  var flag = new THREE.Mesh(new THREE.PlaneGeometry(0.2, 0.12), new THREE.MeshBasicMaterial({ color: s.side === 'me' ? 0x66e08a : 0xff7a6a, side: THREE.DoubleSide }));
+  flag.position.set(0.02, 1.0, 0); g.add(flag);
   return g;
 }
 
@@ -734,58 +918,124 @@ function syncUnits() {
   if (unitGroup) clearGroup(unitGroup);
   unitGroup = new THREE.Group();
   scene.add(unitGroup);
-  var center = hexToWorld(G.map.city.q, G.map.city.r);
-  var all = G.units.concat(G.raiders);
+  var center = G.worldCenter;
+  var all = G.units.concat(G.raiders, G.ships);
   all.forEach(function (u) {
     var w = hexToWorld(u.q, u.r);
-    var m = unitMesh(u);
-    m.position.set(w.x - center.x, 0.36, w.z - center.z);
+    var m = (u.kind === 'sea') ? shipMesh(u) : unitMesh(u);
+    if (u.kind !== 'sea') m.scale.setScalar(1.35);
+    m.position.set(w.x - center.x, tileTopY(G.map.map[hexKey(u.q, u.r)] || { terr: 'plain', v: 0.5 }) + 0.05, w.z - center.z);
     m.userData.unit = u;
     var k = clamp(u.hp / u.maxHp, 0.05, 1);
-    m.userData.bar.scale.x = k;
-    m.userData.bar.position.x = -(1 - k) * 0.475;
+    if (m.userData.bar) { m.userData.bar.scale.x = k; m.userData.bar.position.x = -(1 - k) * 0.475; }
     unitGroup.add(m);
     u.mesh = m;
   });
+  applyFogToUnits();
   if (selUnit) drawHighlights();
 }
 
-/* ---------- подсветка хода ---------- */
+function applyFogToUnits() {
+  (G.raiders || []).forEach(function (u) {
+    if (u.mesh) u.mesh.visible = !!G.fog.visible[hexKey(u.q, u.r)];
+  });
+  G.cities.forEach(function (c) {
+    if (c.owner === 'ai' && c.mesh) c.mesh.visible = !!G.fog.explored[hexKey(c.q, c.r)];
+  });
+}
+
+function tickUnits(dt) {
+  if (!G) return;
+  var all = G.units.concat(G.raiders, G.ships);
+  all.forEach(function (u) {
+    if (!u.mesh) return;
+    if (u.anim) {
+      u.anim.t += dt / u.anim.dur;
+      var k = clamp(u.anim.t, 0, 1);
+      var e = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+      var center = G.worldCenter;
+      var fx = hexToWorld(u.anim.fq, u.anim.fr), tx = hexToWorld(u.anim.tq, u.anim.tr);
+      u.mesh.position.x = (fx.x - center.x) + (tx.x - fx.x) * e;
+      u.mesh.position.z = (fx.z - center.z) + (tx.z - fx.z) * e;
+      var t = G.map.map[hexKey(u.anim.tq, u.anim.tr)];
+      u.mesh.position.y = tileTopY(t || { terr: 'plain', v: 0.5 }) + 0.05;
+      if (u.mesh.userData.parts) {
+        var ph = clock * 11;
+        u.mesh.userData.parts.legL.rotation.x = Math.sin(ph) * 0.7;
+        u.mesh.userData.parts.legR.rotation.x = -Math.sin(ph) * 0.7;
+        u.mesh.userData.parts.armL.rotation.x = -Math.sin(ph) * 0.5;
+        u.mesh.userData.parts.armR.rotation.x = Math.sin(ph) * 0.5;
+        u.mesh.position.y += Math.abs(Math.sin(ph)) * 0.04;
+      }
+      if (k >= 1) {
+        u.mesh.userData.parts && ['legL', 'legR', 'armL', 'armR'].forEach(function (p) { u.mesh.userData.parts[p].rotation.x = 0; });
+        u.anim = null;
+      }
+    } else if (u.mesh.userData.parts) {
+      var idle = Math.sin(clock * 2 + (u.q + u.r)) * 0.02;
+      u.mesh.userData.parts.torso.position.y = 0.52 + idle;
+    }
+  });
+}
+
+/* ---------- подсветка ---------- */
 var hlGroup = null, selUnit = null, reachTiles = [];
 
 function drawHighlights() {
   if (hlGroup) { clearGroup(hlGroup); hlGroup = null; }
   if (!selUnit) return;
   hlGroup = new THREE.Group();
-  var center = hexToWorld(G.map.city.q, G.map.city.r);
+  var center = G.worldCenter;
   reachTiles = reachable(selUnit);
   reachTiles.forEach(function (t) {
     var w = hexToWorld(t.q, t.r);
-    var ring = new THREE.Mesh(
-      new THREE.RingGeometry(0.75, 1.02, 6),
-      new THREE.MeshBasicMaterial({ color: 0x7fe0ff, transparent: true, opacity: 0.55, side: THREE.DoubleSide, depthWrite: false })
-    );
+    var ring = new THREE.Mesh(new THREE.RingGeometry(0.75, 1.02, 6),
+      new THREE.MeshBasicMaterial({ color: 0x7fe0ff, transparent: true, opacity: 0.55, side: THREE.DoubleSide, depthWrite: false }));
     ring.rotation.x = -Math.PI / 2; ring.rotation.z = Math.PI / 6;
-    ring.position.set(w.x - center.x, TERRAIN[t.terr].h + 0.06, w.z - center.z);
+    ring.position.set(w.x - center.x, tileTopY(t) + 0.06, w.z - center.z);
     hlGroup.add(ring);
   });
   var sw = hexToWorld(selUnit.q, selUnit.r);
-  var sel = new THREE.Mesh(
-    new THREE.RingGeometry(0.9, 1.1, 6),
-    new THREE.MeshBasicMaterial({ color: 0xffd479, transparent: true, opacity: 0.9, side: THREE.DoubleSide, depthWrite: false })
-  );
+  var st = G.map.map[hexKey(selUnit.q, selUnit.r)] || { terr: 'plain', v: 0.5 };
+  var sel = new THREE.Mesh(new THREE.RingGeometry(0.9, 1.12, 6),
+    new THREE.MeshBasicMaterial({ color: 0xffd479, transparent: true, opacity: 0.9, side: THREE.DoubleSide, depthWrite: false }));
   sel.rotation.x = -Math.PI / 2; sel.rotation.z = Math.PI / 6;
-  sel.position.set(sw.x - center.x, TERRAIN[G.map.map[hexKey(selUnit.q, selUnit.r)] ? G.map.map[hexKey(selUnit.q, selUnit.r)].terr : 'plain'].h + 0.08, sw.z - center.z);
+  sel.position.set(sw.x - center.x, tileTopY(st) + 0.09, sw.z - center.z);
   hlGroup.add(sel);
   scene.add(hlGroup);
 }
 
 /* ---------- подписи ---------- */
 function ensureLabels() {
-  if (labelEls.city) return;
-  var l1 = document.createElement('div'); l1.className = 'lbl me'; $('labels').appendChild(l1); labelEls.city = l1;
-  var l2 = document.createElement('div'); l2.className = 'lbl foe'; $('labels').appendChild(l2); labelEls.foe0 = l2;
-  var l3 = document.createElement('div'); l3.className = 'lbl foe'; $('labels').appendChild(l3); labelEls.foe1 = l3;
+  if (labelEls.ready) return;
+  labelEls.ready = 1;
+  labelEls.cities = [];
+  labelEls.cityEls = [];
+}
+
+function updateLabels() {
+  if (!G || !G.map) return;
+  if (!labelEls.cityEls) labelEls.cityEls = [];
+  var center = G.worldCenter;
+  var list = G.cities.filter(function (c) { return c.owner === 'me' || G.fog.explored[hexKey(c.q, c.r)]; });
+  while (labelEls.cityEls.length < list.length) {
+    var el = document.createElement('div');
+    el.className = 'lbl me';
+    $('labels').appendChild(el);
+    labelEls.cityEls.push(el);
+  }
+  labelEls.cityEls.forEach(function (el, i) {
+    var c = list[i];
+    if (!c) { el.style.display = 'none'; return; }
+    el.style.display = '';
+    el.className = 'lbl ' + (c.owner === 'me' ? 'me' : 'foe');
+    var w = hexToWorld(c.q, c.r);
+    var p = project(new THREE.Vector3(w.x - center.x, 3.6 + G.era * 0.3, w.z - center.z));
+    el.style.left = p.x + 'px'; el.style.top = p.y + 'px';
+    el.textContent = c.owner === 'me'
+      ? '🏛 ' + c.name + ' · ' + Math.round(c.hp) + '/' + cityMaxHp(c)
+      : G.ai[c.aiIdx].icon + ' ' + c.name;
+  });
 }
 
 function project(v) {
@@ -793,23 +1043,7 @@ function project(v) {
   return { x: (p.x * 0.5 + 0.5) * window.innerWidth, y: (-p.y * 0.5 + 0.5) * window.innerHeight };
 }
 
-function updateLabels() {
-  if (!G || !labelEls.city) return;
-  var center = hexToWorld(G.map.city.q, G.map.city.r);
-  var cw = hexToWorld(G.map.city.q, G.map.city.r);
-  var p1 = project(new THREE.Vector3(cw.x - center.x, 4.1 + G.era * 0.4, cw.z - center.z));
-  labelEls.city.style.left = p1.x + 'px'; labelEls.city.style.top = p1.y + 'px';
-  labelEls.city.textContent = '🏛 Столица · ' + Math.round(G.cityHp) + '/' + cityMaxHp();
-  G.map.foes.forEach(function (f, i) {
-    var el = labelEls['foe' + i]; if (!el) return;
-    var w = hexToWorld(f.q, f.r);
-    var p = project(new THREE.Vector3(w.x - center.x, 2.4 + G.era * 0.4, w.z - center.z));
-    el.style.left = p.x + 'px'; el.style.top = p.y + 'px';
-    el.textContent = G.ai[i].icon + ' ' + G.ai[i].name.split(' ')[0] + ' · ' + G.ai[i].power.toFixed(0);
-  });
-}
-
-/* ---------- тап по карте ---------- */
+/* ---------- тап ---------- */
 var mouseNDC = new THREE.Vector2();
 function screenToTile(x, y) {
   mouseNDC.x = (x / window.innerWidth) * 2 - 1;
@@ -820,9 +1054,14 @@ function screenToTile(x, y) {
   return hits[0].object.userData.tile;
 }
 
-function unitAt(q, r, list) {
-  list = list || G.units.concat(G.raiders);
-  for (var i = 0; i < list.length; i++) if (list[i].q === q && list[i].r === r) return list[i];
+function unitAt(q, r) {
+  var all = G.units.concat(G.raiders, G.ships);
+  for (var i = 0; i < all.length; i++) if (all[i].q === q && all[i].r === r) return all[i];
+  return null;
+}
+
+function cityAt(q, r) {
+  for (var i = 0; i < G.cities.length; i++) if (G.cities[i].q === q && G.cities[i].r === r) return G.cities[i];
   return null;
 }
 
@@ -830,21 +1069,27 @@ function handleTap(x, y) {
   if (!G || G.over || G.paused) return;
   var t = screenToTile(x, y);
   if (!t) { selectUnit(null); return; }
-  if (t.city === true) { openCity(); return; }
-  if (t.city === 'foe') { toast('🏴 Чужой город — его сила растёт с каждой эпохой'); return; }
+  var c = cityAt(t.q, t.r);
+  if (c) {
+    if (c.owner === 'me') openCity(c.id);
+    else toast('🏴 ' + c.name + ' · защита ' + Math.round(c.hp) + '/' + cityMaxHp(c) + ' — возьми её войсками');
+    return;
+  }
+  if (!G.fog.explored[hexKey(t.q, t.r)]) { toast('🌫 Не разведано'); return; }
 
   var u = unitAt(t.q, t.r);
   if (selUnit) {
-    if (u && u.side !== 'me') {
-      if (hexDist(selUnit, u) <= 1) { attack(selUnit, u); selectUnit(null); return; }
+    if (u && u.side !== 'me' && u !== selUnit) {
+      if (hexDist(selUnit, u) <= attackRange(selUnit)) { attack(selUnit, u); selectUnit(null); return; }
     }
     if (!u && reachTiles.some(function (rt) { return rt.q === t.q && rt.r === t.r; })) {
       moveUnit(selUnit, t); return;
     }
   }
   if (u && u.side === 'me') { selectUnit(u); return; }
-  if (u && u.side === 'foe') { toast('⚔️ Рейдер: ' + u.hp + '/' + u.maxHp + ' HP'); selectUnit(null); return; }
+  if (u && u.side === 'foe') { toast('⚔️ ' + (u.kind === 'sea' ? 'Корабль' : 'Рейдер') + ': ' + u.hp + '/' + u.maxHp + ' HP'); selectUnit(null); return; }
   selectUnit(null);
+  openTile(t);
 }
 
 function selectUnit(u) {
@@ -852,6 +1097,7 @@ function selectUnit(u) {
   drawHighlights();
 }
 
+/* ---------- всплывающий текст ---------- */
 function floatAt(pos, text, color) {
   var el = document.createElement('div');
   el.className = 'lbl';
@@ -865,37 +1111,33 @@ function floatAt(pos, text, color) {
   setTimeout(function () { el.remove(); }, 1100);
 }
 
-function makeRadialTex(inner, outer) {
-  var c = document.createElement('canvas');
-  c.width = c.height = 128;
-  var g = c.getContext('2d');
-  var grd = g.createRadialGradient(64, 64, 4, 64, 64, 64);
-  grd.addColorStop(0, inner);
-  grd.addColorStop(1, outer);
-  g.fillStyle = grd; g.fillRect(0, 0, 128, 128);
-  var t = new THREE.CanvasTexture(c);
-  return t;
+function spawnFx(target, dmg) {
+  if (!target.mesh) return;
+  floatAt(target.mesh.position.clone().setY(target.mesh.position.y + 1.5), '−' + dmg, '#ff9a9a');
 }
 /* ================= ЭПОХИ — правила ================= */
-
 var UNITS = {
-  inf:  { name: 'Пехотинец', icon: '🛡', cost: { gold: 40 }, atk: 5, def: 5, hp: 12, mp: 2, range: 1 },
-  arch: { name: 'Лучник',    icon: '🏹', cost: { gold: 55, wood: 20 }, atk: 7, def: 3, hp: 10, mp: 2, range: 2 },
-  cav:  { name: 'Конница',   icon: '🐎', cost: { gold: 70, iron: 20 }, atk: 9, def: 4, hp: 14, mp: 3, range: 1 }
+  inf:     { name: 'Пехотинец', icon: '🛡', cost: { gold: 40 }, atk: 5, def: 5, hp: 12, mp: 2, range: 1, kind: 'land' },
+  arch:    { name: 'Лучник',    icon: '🏹', cost: { gold: 55, wood: 20 }, atk: 7, def: 3, hp: 10, mp: 2, range: 2, kind: 'land' },
+  cav:     { name: 'Конница',   icon: '🐎', cost: { gold: 70, iron: 20 }, atk: 9, def: 4, hp: 14, mp: 3, range: 1, kind: 'land' },
+  scout:   { name: 'Разведчик', icon: '🔭', cost: { gold: 30 }, atk: 3, def: 3, hp: 8, mp: 3, range: 1, kind: 'land', vision: 3 },
+  settler: { name: 'Колонист',  icon: '👷', cost: { gold: 50, food: 30 }, atk: 1, def: 2, hp: 6, mp: 2, range: 1, kind: 'land', settle: 1 },
+  ship:    { name: 'Ладья',     icon: '⛵', cost: { gold: 60, wood: 40 }, atk: 6, def: 4, hp: 14, mp: 3, range: 1, kind: 'sea' }
 };
 
-function cityMaxHp() {
-  var m = mods();
-  var def = 0;
-  G.slots.forEach(function (s) { if (s.type && BUILD[s.type].out.def) def += BUILD[s.type].out.def * LVL_MUL[s.lvl]; });
-  return Math.round(20 + def * 0.7 + m.defFlat);
-}
+var IMPROVE = {
+  farm:    { name: 'Ферма',    icon: '🌾', cost: { wood: 20 },            desc: '+2 еды', yield: { food: 2 } },
+  sawmill: { name: 'Лесопилка', icon: '🪵', cost: { wood: 15, gold: 10 },  desc: '+2 дерева', yield: { wood: 2 } },
+  mine:    { name: 'Шахта',    icon: '⛏',  cost: { wood: 30, gold: 20 },   desc: '+2 железа (с III эпохи)', yield: { iron: 2 }, era: 3 },
+  road:    { name: 'Дорога',   icon: '🛣',  cost: { wood: 5 },             desc: '+1 золота, быстрее войска', yield: { gold: 1 } }
+};
 
+/* ---------- модификаторы ---------- */
 function mods() {
   var m = {
     foodMult: 1, woodMult: 1, goldMult: 1, sciMult: 1, defFlat: 0, moveFlat: 0, pactGold: 0,
     unitCost: 1, buildCost: 1, farmBonus: 0, marketBonus: 0, libBonus: 0, plainBonus: 0,
-    mineBonus: 0, moodFlat: 0, atkFlat: 0, unitDef: 0, hillAtk: 1
+    mineBonus: 0, moodFlat: 0, atkFlat: 0, unitDef: 0, hillAtk: 1, cityLimit: 0, shipMp: 0
   };
   var has = {};
   G.decrees.forEach(function (id) { has[id] = 1; });
@@ -917,66 +1159,116 @@ function mods() {
   if (has.miner) m.mineBonus += 2;
   if (has.rite) m.moodFlat += 1;
   if (has.tactic) m.hillAtk = 1.4;
+  var p = planet();
+  m.foodMult *= p.mult.food; m.woodMult *= p.mult.wood; m.goldMult *= p.mult.gold;
+  m.sciMult *= p.mult.sci; m.ironMult = p.mult.iron;
   if (G.wb.pyramids) m.foodMult *= 1.5;
   if (G.wb.library) m.sciMult *= 1.6;
   if (G.wb.colosseum) { m.moodFlat += 2; m.defFlat += 4; }
+  if (G.relicIds.gen) m.sciMult *= 1.3;
+  if (G.relicIds.bio) m.foodMult *= 1.25;
+  if (G.relicIds.ark) m.cityLimit += 1;
+  if (G.relicIds.nav) m.shipMp += 2;
   return m;
 }
 
-function tilesInRange(q, r, rad) {
+function totalPop() {
+  var s = 0;
+  myCities().forEach(function (c) { s += c.pop; });
+  return Math.max(1, s);
+}
+
+function cityMaxHp(c) {
+  var m = mods();
+  var def = 0;
+  c.slots.slice(0, c.maxSlots).forEach(function (s) { if (s.type && BUILD[s.type].out.def) def += BUILD[s.type].out.def * LVL_MUL[s.lvl]; });
+  var base = 20 + def * 0.7 + m.defFlat;
+  if (G.relicIds.shield) base *= 1.5;
+  return Math.round(base);
+}
+
+function territory(c) {
   var out = [];
-  for (var dq = -rad; dq <= rad; dq++) {
-    for (var dr = Math.max(-rad, -dq - rad); dr <= Math.min(rad, -dq + rad); dr++) {
-      var t = G.map.map[hexKey(q + dq, r + dr)];
-      if (t) out.push(t);
-    }
-  }
+  G.map.tiles.forEach(function (t) {
+    if (t.city) return;
+    if (hexDist(t, c) > 2) return;
+    var other = null;
+    G.cities.forEach(function (o) { if (o !== c && hexDist(t, o) < hexDist(t, c)) other = o; });
+    if (!other) out.push(t);
+  });
   return out;
 }
 
+function cityTerritoryTiles(c) { return territory(c); }
+
+function inTerritory(t) {
+  var best = null, bd = 99;
+  myCities().forEach(function (c) { var d = hexDist(t, c); if (d < bd) { bd = d; best = c; } });
+  if (!best || bd > 2) return null;
+  var foeCloser = false;
+  aiCities().forEach(function (c) { if (hexDist(t, c) < bd) foeCloser = true; });
+  return foeCloser ? null : best;
+}
+
+/* ---------- экономика ---------- */
 function yieldsPerTurn() {
   var m = mods();
-  var y = { food: 2, wood: 2, gold: 2, sci: 1, iron: 0 };
-  var rad = 2;
-  tilesInRange(G.map.city.q, G.map.city.r, rad).forEach(function (t) {
-    var T = TERRAIN[t.terr];
-    y.food += T.food; y.wood += T.wood;
-    if (G.era >= 3) y.iron += T.iron;
-    if (t.terr === 'plain') y.food += m.plainBonus;
+  var y = { food: 0, wood: 0, gold: 0, sci: 0, iron: 0 };
+  myCities().forEach(function (c) {
+    y.food += 2; y.wood += 2; y.gold += 2; y.sci += 1;
+    var tiles = cityTerritoryTiles(c).map(function (t) {
+      var T = TERRAIN[t.terr];
+      return { t: t, sc: T.food * 1.2 + T.wood + T.iron * 1.6 };
+    }).sort(function (a, b) { return b.sc - a.sc; }).slice(0, 3 + c.pop);
+    tiles.forEach(function (o) {
+      var t = o.t, T = TERRAIN[t.terr];
+      y.food += T.food; y.wood += T.wood;
+      if (G.era >= 3) y.iron += T.iron;
+      if (t.terr === 'plain') y.food += m.plainBonus;
+    });
+    c.slots.slice(0, c.maxSlots).forEach(function (s) {
+      if (!s.type) return;
+      var B = BUILD[s.type], mul = LVL_MUL[s.lvl];
+      for (var k in B.out) {
+        var v = B.out[k] * mul;
+        if (k === 'food') y.food += v;
+        else if (k === 'wood') y.wood += v;
+        else if (k === 'gold') y.gold += v;
+        else if (k === 'sci') y.sci += v;
+        else if (k === 'iron') y.iron += v;
+      }
+      if (s.type === 'farm') y.food += m.farmBonus * s.lvl;
+      if (s.type === 'market') y.gold += m.marketBonus * s.lvl;
+      if (s.type === 'library') y.sci += m.libBonus * s.lvl;
+      if (s.type === 'mine') y.iron += m.mineBonus * s.lvl;
+    });
   });
-  G.slots.forEach(function (s) {
-    if (!s.type) return;
-    var B = BUILD[s.type], mul = LVL_MUL[s.lvl];
-    for (var k in B.out) {
-      var v = B.out[k] * mul;
-      if (k === 'food') y.food += v;
-      else if (k === 'wood') y.wood += v;
-      else if (k === 'gold') y.gold += v;
-      else if (k === 'sci') y.sci += v;
-      else if (k === 'iron') y.iron += v;
+  Object.keys(G.imp).forEach(function (k) {
+    var imp = G.imp[k], I = IMPROVE[imp.type];
+    if (!I || !I.yield) return;
+    for (var r in I.yield) {
+      if (r === 'iron' && G.era < 3) { y.gold += 1; continue; }
+      y[r] += I.yield[r];
     }
-    if (s.type === 'farm') y.food += m.farmBonus * s.lvl;
-    if (s.type === 'market') y.gold += m.marketBonus * s.lvl;
-    if (s.type === 'library') y.sci += m.libBonus * s.lvl;
-    if (s.type === 'mine') y.iron += m.mineBonus * s.lvl;
   });
-  var popBonus = 1 + (G.pop - 1) * 0.05;
+  var popBonus = 1 + (totalPop() - 1) * 0.04;
   y.food *= m.foodMult * popBonus;
-  y.food -= G.pop * 2.4;
   y.wood *= m.woodMult * popBonus;
   y.gold *= m.goldMult * popBonus;
   y.sci *= m.sciMult * popBonus;
-  y.iron *= popBonus;
+  y.iron *= (m.ironMult || 1) * popBonus;
+  y.food -= totalPop() * 2.4;
   if (G.era < 3) y.iron = 0;
   return y;
 }
 
-/* ---------- ресурсы ---------- */
 function canAfford(cost) {
+  if (G.promo) return true;
   for (var k in cost) if ((G.res[k] || 0) < cost[k]) return false;
   return true;
 }
 function pay(cost) {
+  if (G.promo) return;
   for (var k in cost) G.res[k] -= cost[k];
 }
 function costText(cost) {
@@ -992,9 +1284,7 @@ function scaledCost(base, mult) {
 }
 function buildCostFor(type, lvl) {
   var m = mods();
-  var base = BUILD[type].cost;
-  var mult = (lvl === 0 ? 1 : LVL_COST[lvl] * 0.85);
-  return scaledCost(base, mult * m.buildCost);
+  return scaledCost(BUILD[type].cost, (lvl === 0 ? 1 : LVL_COST[lvl] * 0.85) * m.buildCost);
 }
 function unitCost(type) {
   var m = mods();
@@ -1004,65 +1294,140 @@ function unitCost(type) {
 }
 
 /* ---------- город ---------- */
-function buildInSlot(i, type) {
-  var s = G.slots[i];
-  if (s.type) return false;
+function cityById(id) { for (var i = 0; i < G.cities.length; i++) if (G.cities[i].id === id) return G.cities[i]; return null; }
+
+function isCoastal(c) {
+  for (var i = 0; i < NB.length; i++) {
+    var t = G.map.map[hexKey(c.q + NB[i][0], c.r + NB[i][1])];
+    if (t && t.terr === 'water') return true;
+  }
+  return false;
+}
+
+function buildInSlot(c, i, type) {
+  if (!c || c.owner !== 'me') return false;
+  var s = c.slots[i];
+  if (!s || s.type) return false;
+  if (i >= c.maxSlots) { toast('В колонии только ' + c.maxSlots + ' участка'); return false; }
   var B = BUILD[type];
   if (B.era && G.era < B.era) { toast('⛔ ' + B.name + ' откроется в эпохе «' + ERAS[B.era - 1].n + '»'); return false; }
-  if (B.unique && G.slots.some(function (x) { return x.type === type; })) { toast('Такое здание уже есть'); return false; }
+  if (B.coastal && !isCoastal(c)) { toast('⛔ Порт нужен у воды'); return false; }
+  if (B.unique && c.slots.some(function (x) { return x.type === type; })) { toast('Такое здание уже есть'); return false; }
   var cost = buildCostFor(type, 0);
   if (!canAfford(cost)) { toast('Не хватает: ' + costText(cost)); return false; }
   pay(cost);
   s.type = type; s.lvl = 1;
-  log('Построено: ' + B.name);
-  toast('🏗 ' + B.icon + ' ' + B.name + ' построен');
-  refreshWorld(); refreshSheet();
+  log('Построено: ' + B.name + ' в ' + c.name);
+  toast('🏗 ' + B.icon + ' ' + B.name);
+  rebuildCityMesh(c); updateHUD(); refreshSheet();
   return true;
 }
 
-function upgradeSlot(i) {
-  var s = G.slots[i];
-  if (!s.type) return false;
+function upgradeSlot(c, i) {
+  var s = c.slots[i];
+  if (!s || !s.type) return false;
   if (s.lvl >= G.era) { toast('⛔ Уровень ограничен эпохой (' + G.era + ')'); return false; }
   var cost = buildCostFor(s.type, s.lvl);
   if (!canAfford(cost)) { toast('Не хватает: ' + costText(cost)); return false; }
   pay(cost);
   s.lvl++;
   log('Улучшено: ' + BUILD[s.type].name + ' → ' + s.lvl);
-  toast('⬆️ ' + BUILD[s.type].icon + ' ' + BUILD[s.type].name + ' ур.' + s.lvl);
-  refreshWorld(); refreshSheet();
+  toast('⬆️ ' + BUILD[s.type].icon + ' ур.' + s.lvl);
+  rebuildCityMesh(c); updateHUD(); refreshSheet();
   return true;
 }
 
 /* ---------- войска ---------- */
 function makeUnit(type, q, r) {
   var U = UNITS[type];
-  return { type: type, side: 'me', q: q, r: r, hp: U.hp, maxHp: U.hp, mp: U.mp };
+  return {
+    type: type, side: 'me', q: q, r: r, hp: U.hp, maxHp: U.hp, mp: U.mp,
+    kind: U.kind, id: 'u' + Math.random().toString(36).slice(2, 8)
+  };
 }
-function unitMp(u) { return UNITS[u.type].mp + mods().moveFlat; }
+function unitMp(u) {
+  var base = UNITS[u.type].mp + mods().moveFlat;
+  if (u.kind === 'sea') base += mods().shipMp;
+  var t = G.map.map[hexKey(u.q, u.r)];
+  if (t && G.roads[hexKey(t.q, t.r)]) base += 1;
+  return base;
+}
 function unitAtk(u) { return UNITS[u.type].atk + mods().atkFlat; }
 function unitDef(u) { return UNITS[u.type].def + mods().unitDef; }
+function attackRange(u) { return UNITS[u.type].range || 1; }
 
-function freeAdjacent(q, r) {
+function freeAdjacent(q, r, sea) {
   for (var i = 0; i < NB.length; i++) {
     var t = G.map.map[hexKey(q + NB[i][0], r + NB[i][1])];
-    if (t && !TERRAIN[t.terr].water && !unitAt(t.q, t.r) && !t.city) return t;
+    if (!t || t.city) continue;
+    var isWater = !!TERRAIN[t.terr].water;
+    if (sea && !isWater) continue;
+    if (!sea && isWater) continue;
+    if (unitAt(t.q, t.r)) continue;
+    return t;
   }
   return null;
 }
 
 function recruit(type) {
-  if (G.units.length >= 6) { toast('Максимум 6 отрядов'); return false; }
+  if (type === 'ship') {
+    var port = myCities().some(function (c) { return c.slots.some(function (s) { return s.type === 'port'; }); });
+    if (!port) { toast('⛔ Нужен порт'); return false; }
+  }
+  if (G.units.length + G.ships.length >= 8) { toast('Максимум 8 отрядов'); return false; }
   var cost = unitCost(type);
   if (!canAfford(cost)) { toast('Не хватает: ' + costText(cost)); return false; }
-  var spot = freeAdjacent(G.map.city.q, G.map.city.r);
-  if (!spot) { toast('Нет свободной клетки у города'); return false; }
+  var isSea = UNITS[type].kind === 'sea';
+  var spot = null;
+  if (isSea) {
+    var ports = myCities().filter(function (c) { return c.slots.some(function (s) { return s.type === 'port'; }); });
+    if (ports.length) spot = freeAdjacent(ports[0].q, ports[0].r, true);
+  } else {
+    spot = freeAdjacent(myCities()[0].q, myCities()[0].r, false);
+  }
+  if (!spot) { toast('Нет свободной клетки'); return false; }
   pay(cost);
   var u = makeUnit(type, spot.q, spot.r);
-  G.units.push(u);
+  if (isSea) { u.kind = 'sea'; G.ships.push(u); }
+  else G.units.push(u);
+  u.mp = 0;
   log('Нанят: ' + UNITS[type].name);
-  toast('⚔️ ' + UNITS[type].icon + ' ' + UNITS[type].name + ' в строю');
-  refreshWorld(); refreshSheet();
+  toast('⚔️ ' + UNITS[type].icon + ' ' + UNITS[type].name);
+  syncUnits(); updateHUD(); refreshSheet();
+  return true;
+}
+
+function cityLimit() { return 2 + G.era + mods().cityLimit; }
+
+function canFoundCity(u) {
+  if (!u || u.type !== 'settler') return false;
+  var t = G.map.map[hexKey(u.q, u.r)];
+  if (!t || TERRAIN[t.terr].water || t.city) return false;
+  for (var i = 0; i < G.cities.length; i++) if (hexDist(G.cities[i], u) < 3) return false;
+  return myCities().length < cityLimit();
+}
+
+function foundCity(u) {
+  if (!canFoundCity(u)) {
+    if (myCities().length >= cityLimit()) toast('Лимит городов: ' + cityLimit() + ' (растёт с эпохой)');
+    else toast('Слишком близко к другому городу (нужно 3 гекса)');
+    return false;
+  }
+  var cost = { food: 40, wood: 40 };
+  if (!canAfford(cost)) { toast('Нужно: ' + costText(cost)); return false; }
+  pay(cost);
+  var name = CITY_NAMES[(G.cities.length * 3) % CITY_NAMES.length];
+  var c = makeCity({ q: u.q, r: u.r }, 'me', -1, name, false);
+  c.id = G.cities.length;
+  G.cities.push(c);
+  G.units = G.units.filter(function (x) { return x !== u; });
+  var t = G.map.map[hexKey(c.q, c.r)];
+  t.city = true; t.terr = 'plain';
+  log('Основан город: ' + name);
+  toast('🏙 Основан город: ' + name);
+  buildCityMesh(c, G.worldCenter);
+  rebuildCityMesh(c);
+  computeFog(); updateFogMeshes(); syncUnits(); updateHUD();
   return true;
 }
 
@@ -1070,16 +1435,21 @@ function reachable(u) {
   var start = G.map.map[hexKey(u.q, u.r)];
   var seen = {}; seen[hexKey(u.q, u.r)] = 0;
   var q = [start], out = [];
+  var sea = u.kind === 'sea';
   while (q.length) {
     var cur = q.shift();
     var d = seen[hexKey(cur.q, cur.r)];
     if (d >= u.mp) continue;
     for (var i = 0; i < NB.length; i++) {
       var n = G.map.map[hexKey(cur.q + NB[i][0], cur.r + NB[i][1])];
-      if (!n || TERRAIN[n.terr].water) continue;
+      if (!n) continue;
+      var isWater = !!TERRAIN[n.terr].water;
+      if (sea && !isWater) continue;
+      if (!sea && isWater) continue;
       var k = hexKey(n.q, n.r);
       if (seen[k] !== undefined) continue;
       if (unitAt(n.q, n.r)) continue;
+      if (n.city) continue;
       seen[k] = d + 1;
       out.push(n); q.push(n);
     }
@@ -1088,18 +1458,22 @@ function reachable(u) {
 }
 
 function moveUnit(u, t) {
+  u.anim = { fq: u.q, fr: u.r, tq: t.q, tr: t.r, t: 0, dur: 0.35 };
   u.q = t.q; u.r = t.r;
   u.mp = 0;
   selUnit = null;
   drawHighlights();
-  syncUnits();
+  computeFog();
+  updateFogMeshes();
+  applyFogToUnits();
+  updateHUD();
 }
 
 function attack(a, b) {
-  var def = b.side === 'me' ? unitDef(b) : b.def;
+  var def = b.side === 'me' ? unitDef(b) : (b.def || 3);
   var bt = G.map.map[hexKey(b.q, b.r)];
   if (bt && bt.terr === 'hills') def *= 1.3;
-  var atk = a.side === 'me' ? unitAtk(a) : a.atk;
+  var atk = a.side === 'me' ? unitAtk(a) : (a.atk || 5);
   if (a.side === 'me') {
     var at = G.map.map[hexKey(a.q, a.r)];
     if (at && at.terr === 'hills') atk *= mods().hillAtk;
@@ -1111,40 +1485,62 @@ function attack(a, b) {
   if (b.hp <= 0) {
     if (b.side === 'me') {
       G.units = G.units.filter(function (x) { return x !== b; });
+      G.ships = G.ships.filter(function (x) { return x !== b; });
       toast('💀 Отряд погиб');
+    } else if (b.kind === 'sea') {
+      G.ships = G.ships.filter(function (x) { return x !== b; });
+      G.res.gold += 25;
+      toast('☠️ Корабль потоплен · +25 💰');
     } else {
       G.raiders = G.raiders.filter(function (x) { return x !== b; });
       G.res.gold += 25;
       toast('☠️ Рейдер уничтожен · +25 💰');
-      log('Уничтожен рейдер');
     }
   }
-  syncUnits();
+  syncUnits(); updateHUD();
 }
 
-function spawnFx(target, dmg) {
-  if (!target.mesh) return;
-  var el = document.createElement('div');
-  el.className = 'lbl foe';
-  el.textContent = '−' + dmg;
-  el.style.transition = 'transform .6s ease-out, opacity .6s';
-  $('labels').appendChild(el);
-  var p = project(target.mesh.position.clone().setY(target.mesh.position.y + 1.5));
-  el.style.left = p.x + 'px'; el.style.top = p.y + 'px';
-  requestAnimationFrame(function () { el.style.transform = 'translate(-50%,-160%)'; el.style.opacity = '0'; });
-  setTimeout(function () { el.remove(); }, 700);
+/* ---------- осада городов ---------- */
+function attackCity(a, c) {
+  var def = cityMaxHp(c) * 0.06 + 3;
+  var dmg = Math.max(2, Math.round(unitAtk(a) * 1.1 - def));
+  c.hp -= dmg;
+  a.mp = 0;
+  spawnFx(c.mesh, dmg);
+  toast('🏹 ' + c.name + ': ' + Math.max(0, Math.round(c.hp)) + ' защиты');
+  if (c.hp <= 0) captureCity(c);
+  syncUnits(); updateHUD();
+}
+
+function captureCity(c) {
+  if (c.owner === 'me') return;
+  var ai = G.ai[c.aiIdx];
+  ai.defeated = true;
+  ai.power = 0;
+  c.owner = 'me';
+  c.aiIdx = -1;
+  c.hp = 30;
+  c.maxSlots = 4;
+  c.name = c.name + ' (наш)';
+  toast('🏴 Город взят: ' + c.name);
+  log('Город взят: ' + c.name);
+  G.res.gold += 60;
+  if (c.mesh) { clearGroup(c.mesh); cityGroup.remove(c.mesh); }
+  buildCityMesh(c, G.worldCenter);
+  rebuildCityMesh(c);
+  checkPlanetWin();
 }
 
 /* ---------- рейдеры ---------- */
 function spawnRaid(n) {
   for (var i = 0; i < n; i++) {
     var cands = G.map.tiles.filter(function (t) {
-      return !TERRAIN[t.terr].water && !t.city && !unitAt(t.q, t.r) && hexDist(t, G.map.city) >= 4;
+      return !TERRAIN[t.terr].water && !t.city && !unitAt(t.q, t.r) && hexDist(t, G.map.starts[0]) >= 4;
     });
     if (!cands.length) return;
     var t = pick(cands);
     var hp = 10 + G.era * 3;
-    G.raiders.push({ type: 'raid', side: 'foe', q: t.q, r: t.r, hp: hp, maxHp: hp, atk: 4 + G.era, def: 3 + G.era });
+    G.raiders.push({ type: 'raid', side: 'foe', kind: 'land', q: t.q, r: t.r, hp: hp, maxHp: hp, atk: 4 + G.era, def: 3 + G.era });
   }
   toast('🏴 На горизонте рейдеры!');
   log('Появились рейдеры');
@@ -1152,29 +1548,26 @@ function spawnRaid(n) {
 
 function raidersTick() {
   G.raiders.forEach(function (r) {
-    var city = G.map.city;
-    var d = hexDist(r, city);
-    if (d <= 1) {
-      var dmg = Math.max(1, Math.round(r.atk - cityMaxHp() * 0.04));
-      G.cityHp -= dmg;
-      if (G.cityHp <= 0) {
-        G.cityHp = Math.round(cityMaxHp() * 0.5);
-        var lost = {};
-        ['food', 'wood', 'gold'].forEach(function (k) { var v = Math.floor(G.res[k] * 0.3); G.res[k] -= v; });
-        toast('🔥 Город разграблен! Потеряно 30% запасов');
-        log('Город разграблен');
+    var city = null, cd = 99;
+    myCities().forEach(function (c) { var d = hexDist(r, c); if (d < cd) { cd = d; city = c; } });
+    if (!city) return;
+    if (cd <= 1) {
+      city.hp -= Math.max(1, Math.round(r.atk - cityMaxHp(city) * 0.04));
+      if (city.hp <= 0) {
+        city.hp = Math.round(cityMaxHp(city) * 0.5);
+        ['food', 'wood', 'gold'].forEach(function (k) { G.res[k] -= Math.floor(G.res[k] * 0.25); });
+        toast('🔥 ' + city.name + ' разграблен');
+        log('Разграблен ' + city.name);
       }
       return;
     }
-    // атакует ближайший отряд
     var near = null;
     G.units.forEach(function (u) { if (hexDist(r, u) <= 1) near = u; });
     if (near) { attack(r, near); return; }
-    // шаг к городу
     var best = null, bd = 999;
     NB.forEach(function (d2) {
       var t = G.map.map[hexKey(r.q + d2[0], r.r + d2[1])];
-      if (!t || TERRAIN[t.terr].water) return;
+      if (!t || TERRAIN[t.terr].water || t.city) return;
       if (unitAt(t.q, t.r)) return;
       var dd = hexDist(t, city);
       if (dd < bd) { bd = dd; best = t; }
@@ -1187,23 +1580,24 @@ function raidersTick() {
 /* ---------- ИИ ---------- */
 function aiTurn() {
   var m = mods();
-  G.ai.forEach(function (a) {
+  G.ai.forEach(function (a, i) {
+    if (a.defeated) return;
     a.power += 0.45 + G.era * 0.22;
     a.mood = clamp(a.mood + (a.mood < 5 ? 0.12 : -0.06), 0, 10);
     if (a.peace > 0) { a.peace--; G.res.gold += 2 + m.pactGold; }
     if (a.mood <= 2 && Math.random() < 0.3) spawnRaid(1);
+    var c = G.cities.filter(function (x) { return x.owner === 'ai' && x.aiIdx === i; })[0];
+    if (c) { c.hp = Math.min(cityMaxHp(c), c.hp + 2); rebuildAIcity(c); }
   });
-  if (G.ai[0].mood <= 3 && G.ai[1].mood <= 3 && Math.random() < 0.25) spawnRaid(1);
 }
 
 function aiWondersTick() {
   WONDERS.forEach(function (w) {
-    if (G.wb[w.id] || G.aiWon && G.aiWon[w.id]) return;
+    if (G.wb[w.id] || (G.aiWon && G.aiWon[w.id])) return;
     G.aw[w.id] = (G.aw[w.id] || 0) + w.aiRate;
     if (G.aw[w.id] >= 100) {
       G.aiWon = G.aiWon || {};
       G.aiWon[w.id] = 1;
-      G.ai[0].power += 3;
       toast('🏴 Соседи построили «' + w.name + '» — упущено!');
       log('Соседи построили ' + w.name);
     }
@@ -1221,7 +1615,85 @@ function buildWonder(id) {
   G.wb[id] = 1;
   toast('🏆 Чудо света: ' + w.name + '!');
   log('Построено чудо: ' + w.name);
-  refreshWorld(); refreshSheet();
+  updateHUD(); refreshSheet();
+}
+
+/* ---------- маяк и победа ---------- */
+function buildBeacon() {
+  if (!canAfford(BEACON.cost)) { toast('Не хватает: ' + costText(BEACON.cost)); return; }
+  pay(BEACON.cost);
+  G.beacon = 1;
+  log('Построен МАЯК');
+  toast('🗼 МАЯК построен! Планета наша');
+  setTimeout(function () { winPlanet(); }, 700);
+}
+
+function checkPlanetWin() {
+  if (G.over) return;
+  if (G.beacon) { winPlanet(); return; }
+  if (aiCities().length === 0) winPlanet();
+}
+
+function winPlanet() {
+  if (G.over) return;
+  G.over = true;
+  saveGame();
+  queueModal({ type: 'planetwin' });
+}
+
+function nextPlanet(relicId) {
+  if (relicId) G.relics.push(relicId);
+  var next = G.planetIdx + 1;
+  if (next >= G.planetCount) { queueModal({ type: 'runend' }); return; }
+  var promo = G.promo, size = G.size, relics = G.relics.slice();
+  newGame({ size: size, planetIdx: next, relics: relics, promo: promo });
+  initMaterials();
+  buildWorld();
+  updateHUD();
+  toast('🚀 Высадка на ' + planet().name + ': ' + planet().law);
+}
+
+/* ---------- улучшения ---------- */
+function improveCost(type) {
+  var m = mods();
+  return scaledCost(IMPROVE[type].cost, m.buildCost);
+}
+
+function improveTile(t, type) {
+  var I = IMPROVE[type];
+  if (!I) return;
+  if (I.era && G.era < I.era) { toast('⛔ Откроется в эпохе «' + ERAS[I.era - 1].n + '»'); return; }
+  if (G.imp[hexKey(t.q, t.r)]) { toast('Здесь уже есть улучшение'); return; }
+  if (TERRAIN[t.terr].water) { toast('В воду не построить'); return; }
+  if (!inTerritory(t)) { toast('Вне территории города'); return; }
+  var cost = improveCost(type);
+  if (!canAfford(cost)) { toast('Не хватает: ' + costText(cost)); return; }
+  pay(cost);
+  G.imp[hexKey(t.q, t.r)] = { type: type };
+  if (type === 'road') G.roads[hexKey(t.q, t.r)] = 1;
+  toast(I.icon + ' ' + I.name + ' построена');
+  log(I.name + ' на ' + t.q + ',' + t.r);
+  buildImprovements(G.worldCenter);
+  updateHUD(); refreshSheet();
+}
+
+/* ---------- туман ---------- */
+function computeFog() {
+  G.fog.visible = {};
+  function reveal(q, r, rad) {
+    for (var dq = -rad; dq <= rad; dq++) {
+      for (var dr = Math.max(-rad, -dq - rad); dr <= Math.min(rad, -dq + rad); dr++) {
+        var t = G.map.map[hexKey(q + dq, r + dr)];
+        if (!t) continue;
+        var k = hexKey(t.q, t.r);
+        G.fog.visible[k] = 1;
+        G.fog.explored[k] = 1;
+      }
+    }
+  }
+  myCities().forEach(function (c) { reveal(c.q, c.r, 3); });
+  G.units.forEach(function (u) { reveal(u.q, u.r, UNITS[u.type].vision || 2); });
+  G.ships.forEach(function (u) { reveal(u.q, u.r, 2); });
 }
 
 /* ---------- ход ---------- */
@@ -1232,27 +1704,25 @@ function endTurn() {
   G.res.sci += y.sci; G.res.iron += y.iron;
 
   if (y.food > 0) {
-    G.foodStore += y.food;
-    if (G.foodStore >= 30 + G.pop * 12) {
-      G.foodStore = 0; G.pop++;
-      toast('👥 Население выросло: ' + G.pop);
-      log('Население ' + G.pop);
+    G.foodStore = (G.foodStore || 0) + y.food;
+    if (G.foodStore >= 44 + totalPop() * 16) {
+      G.foodStore = 0;
+      var c = myCities()[0];
+      if (c) c.pop++;
+      toast('👥 Население выросло');
+      log('Население +1');
     }
-  } else if (G.res.food <= 0 && G.pop > 1) {
-    G.pop--;
-    toast('⚠️ Голод: население упало до ' + G.pop);
-    log('Голод, население ' + G.pop);
   }
   G.eraProg += y.sci;
-  G.cityHp = Math.min(cityMaxHp(), G.cityHp + 2);
+  myCities().forEach(function (c) { c.hp = Math.min(cityMaxHp(c), c.hp + 2); });
 
   G.units.forEach(function (u) { u.mp = unitMp(u); });
+  G.ships.forEach(function (u) { u.mp = unitMp(u); });
   raidersTick();
   aiTurn();
   aiWondersTick();
 
   G.turn++;
-
   if (G.turn >= 8 && G.turn % 6 === 0) spawnRaid(1 + (G.era >= 3 ? 1 : 0));
 
   var sinceEra = G.turn - G.eraStart;
@@ -1261,20 +1731,24 @@ function endTurn() {
 
   if (G.turn % 4 === 0) queueEvent();
   if (G.turn % 5 === 0) queueDecree();
+  if (G.turn > CFG.TURNS) { toast('⏳ Время планеты истекло'); winPlanet(); }
 
-  if (G.turn > CFG.TURNS) { finishGame(); }
-
-  refreshWorld();
+  computeFog();
+  updateFogMeshes();
+  applyFogToUnits();
+  syncUnits();
   updateHUD();
   floatIncome(y);
   saveGame();
 }
 
 function floatIncome(y) {
-  var w = hexToWorld(G.map.city.q, G.map.city.r);
-  var c = hexToWorld(G.map.city.q, G.map.city.r);
-  var txt = '🌾' + (y.food >= 0 ? '+' : '') + Math.round(y.food) + '  🪵+' + Math.round(y.wood) + '  💰+' + Math.round(y.gold) + '  📚+' + Math.round(y.sci);
-  floatAt(new THREE.Vector3(w.x - c.x, 4.2 + G.era * 0.3, w.z - c.z), txt, '#bfe0a0');
+  var c = myCities()[0];
+  if (!c) return;
+  var w = hexToWorld(c.q, c.r);
+  var txt = '🌾' + (y.food >= 0 ? '+' : '') + Math.round(y.food) + '  🪵+' + Math.round(y.wood) +
+    '  💰+' + Math.round(y.gold) + '  📚+' + Math.round(y.sci);
+  floatAt(new THREE.Vector3(w.x - G.worldCenter.x, 4.2 + G.era * 0.3, w.z - G.worldCenter.z), txt, '#bfe0a0');
 }
 
 /* ---------- эпохи ---------- */
@@ -1283,16 +1757,9 @@ function advanceEra() {
   G.era++;
   G.eraStart = G.turn;
   G.eraProg = 0;
-  G.res.sci = Math.max(0, G.res.sci - 20);
-
-  // карта меняется: лес вырубается, появляются дороги
   var forests = G.map.tiles.filter(function (t) { return t.terr === 'forest'; });
   shuffle(forests).slice(0, 3).forEach(function (t) { t.terr = 'plain'; });
-  if (G.era >= 3) {
-    var hills = G.map.tiles.filter(function (t) { return t.terr === 'hills'; });
-    shuffle(hills).slice(0, 2).forEach(function (t) { t.iron = true; });
-  }
-  G.cityHp = cityMaxHp();
+  myCities().forEach(function (c) { c.hp = cityMaxHp(c); });
   log('Новая эпоха: ' + ERAS[G.era - 1].n);
   buildWorld();
   updateHUD();
@@ -1310,7 +1777,8 @@ function nextModal() {
   if (o.type === 'event') renderEvent(o.data);
   else if (o.type === 'decree') renderDecree(o.data);
   else if (o.type === 'era') renderEra();
-  else if (o.type === 'end') renderEnd(o.data);
+  else if (o.type === 'planetwin') renderPlanetWin();
+  else if (o.type === 'runend') renderRunEnd();
   else { modalOpen = false; nextModal(); }
 }
 function closeModal() {
@@ -1321,7 +1789,7 @@ function closeModal() {
 
 function queueEvent() {
   var pool = EVENTS.filter(function (e) { return !e.used; });
-  if (!pool.length) return;
+  if (!pool.length) { EVENTS.forEach(function (e) { e.used = false; }); pool = EVENTS; }
   var e = pick(pool);
   e.used = true;
   queueModal({ type: 'event', data: e });
@@ -1336,7 +1804,6 @@ function queueDecree() {
 }
 
 function applyEvent(o) {
-  var m = mods();
   switch (o.e) {
     case 'gold': G.res.gold = Math.max(0, G.res.gold + o.v); break;
     case 'wood': G.res.wood = Math.max(0, G.res.wood + o.v); break;
@@ -1344,51 +1811,46 @@ function applyEvent(o) {
     case 'sci': G.res.sci = Math.max(0, G.res.sci + o.v); break;
     case 'iron': G.res.iron += o.v; break;
     case 'mood': G.ai.forEach(function (a) { a.mood = clamp(a.mood + o.v, 0, 10); }); break;
-    case 'def': G.cityHp = Math.min(cityMaxHp() + 6, G.cityHp + o.v); break;
-    case 'pop': G.pop++; G.res.food = Math.max(0, G.res.food - 12); break;
+    case 'def': myCities().forEach(function (c) { c.hp += o.v; }); break;
+    case 'pop': var c0 = myCities()[0]; if (c0) c0.pop++; G.res.food = Math.max(0, G.res.food - 12); break;
     case 'burn': G.res.wood = Math.max(0, G.res.wood - 25); G.res.food += 10; break;
-    case 'merc': if (G.res.gold >= 45) { G.res.gold -= 45; var sp = freeAdjacent(G.map.city.q, G.map.city.r); if (sp) G.units.push(makeUnit('inf', sp.q, sp.r)); } break;
-    case 'flood': var built = G.slots.filter(function (s) { return s.type; }); if (built.length) { var b = pick(built); b.lvl = Math.max(1, b.lvl - 1); toast('🌊 ' + BUILD[b.type].name + ' повреждён'); } break;
+    case 'merc': if (G.res.gold >= 45 || G.promo) { pay({ gold: 45 }); var sp = freeAdjacent(myCities()[0].q, myCities()[0].r, false); if (sp) G.units.push(makeUnit('inf', sp.q, sp.r)); } break;
+    case 'flood': var built = []; myCities().forEach(function (c) { c.slots.forEach(function (s) { if (s.type) built.push(s); }); }); if (built.length) { var b = pick(built); b.lvl = Math.max(1, b.lvl - 1); toast('🌊 Здание повреждено'); } break;
     case 'feast': G.res.food = Math.max(0, G.res.food - 20); G.ai.forEach(function (a) { a.mood = clamp(a.mood + 2, 0, 10); }); break;
     case 'stash': G.res.wood += 30; G.res.food += 20; break;
-    case 'mason': if (G.res.gold >= 30) { G.res.gold -= 30; var up = G.slots.filter(function (s) { return s.type && s.lvl < G.era; }); if (up.length) { var b2 = pick(up); b2.lvl++; toast('⬆️ ' + BUILD[b2.type].name + ' улучшен'); } } break;
+    case 'mason': if (G.res.gold >= 30 || G.promo) { pay({ gold: 30 }); var up = []; myCities().forEach(function (c) { c.slots.forEach(function (s) { if (s.type && s.lvl < G.era) up.push(s); }); }); if (up.length) { var b2 = pick(up); b2.lvl++; toast('⬆️ Здание улучшено'); } } break;
   }
 }
 
-/* ---------- финал ---------- */
+/* ---------- счёт ---------- */
 function score() {
   var s = 0;
   s += Math.round((G.res.food + G.res.wood + G.res.gold + G.res.iron) / 3);
-  G.slots.forEach(function (x) { if (x.type) s += x.lvl * 14; });
+  myCities().forEach(function (c) { c.slots.forEach(function (x) { if (x.type) s += x.lvl * 12; }); });
+  s += myCities().length * 40;
   Object.keys(G.wb).forEach(function () { s += 120; });
-  s += Math.round(G.cityHp * 1.5);
-  s += G.pop * 12;
-  G.ai.forEach(function (a) { s += Math.round(a.mood * 4); });
-  s += G.units.length * 8;
+  if (G.beacon) s += 200;
+  myCities().forEach(function (c) { s += Math.round(c.hp * 1.2); });
+  s += totalPop() * 10;
+  G.ai.forEach(function (a) { s += Math.round(a.mood * 3) + (a.defeated ? 60 : 0); });
+  s += G.units.length * 6 + G.ships.length * 8;
+  s += (G.planetIdx) * 150;
   return s;
 }
 
 function rankFor(s) {
-  if (s >= 900) return { r: 'S', t: 'ЛЕГЕНДА ЭПОХ', c: '#ffd479' };
-  if (s >= 650) return { r: 'A', t: 'ВЕЛИКИЙ ПРАВИТЕЛЬ', c: '#8fe0ff' };
-  if (s >= 450) return { r: 'B', t: 'КРЕПКАЯ ДЕРЖАВА', c: '#9fe08a' };
-  if (s >= 280) return { r: 'C', t: 'МОЛОДОЕ ЦАРСТВО', c: '#d8d8d8' };
-  return { r: 'D', t: 'СКРОМНОЕ СЕЛЕНИЕ', c: '#c8a07a' };
-}
-
-function finishGame() {
-  G.over = true;
-  var s = score();
-  var best = parseInt(localStorage.getItem('epoch_best') || '0', 10);
-  if (s > best) localStorage.setItem('epoch_best', String(s));
-  queueModal({ type: 'end', data: { s: s, best: Math.max(best, s) } });
+  if (s >= 1400) return { r: 'S', t: 'ЛЕГЕНДА ГАЛАКТИКИ', c: '#ffd479' };
+  if (s >= 1000) return { r: 'A', t: 'ВЕЛИКИЙ КОЛОНИЗАТОР', c: '#8fe0ff' };
+  if (s >= 700) return { r: 'B', t: 'КРЕПКАЯ ДЕРЖАВА', c: '#9fe08a' };
+  if (s >= 450) return { r: 'C', t: 'МОЛОДАЯ КОЛОНИЯ', c: '#d8d8d8' };
+  return { r: 'D', t: 'СКРОМНЫЙ ПОСАД', c: '#c8a07a' };
 }
 
 /* ---------- сохранение ---------- */
 function saveGame() {
   try {
     var copy = JSON.parse(JSON.stringify(G, function (k, v) {
-      if (k === 'mesh' || k === 'bar') return undefined;
+      if (k === 'mesh' || k === 'bar' || k === 'parts') return undefined;
       return v;
     }));
     localStorage.setItem('epoch_save', JSON.stringify(copy));
@@ -1399,16 +1861,17 @@ function loadGame() {
     var raw = localStorage.getItem('epoch_save');
     if (!raw) return false;
     var data = JSON.parse(raw);
-    if (!data || !data.map) return false;
+    if (!data || !data.map || !data.cities) return false;
     G = data;
     G.modalQ = G.modalQ || [];
-    G.units.forEach(function (u) { u.maxHp = u.maxHp || UNITS[u.type].hp; });
+    G.units.forEach(function (u) { u.kind = u.kind || 'land'; });
     return true;
   } catch (e) { return false; }
 }
 function hasSave() { return !!localStorage.getItem('epoch_save'); }
 /* ================= ЭПОХИ — интерфейс ================= */
 var currentSheet = null;
+var PROMO_CODE = 'EPOHI-OVERLORD-9000';
 
 function toast(msg) {
   var el = document.createElement('div');
@@ -1423,24 +1886,26 @@ function toast(msg) {
 
 function updateHUD() {
   if (!G) return;
+  var p = planet();
   var era = ERAS[G.era - 1];
   var prog = G.era < 4 ? Math.min(100, Math.round(G.eraProg / CFG.ERA_SCI * 100)) : 100;
   var html = '';
-  html += '<div class="chip era">⏳ <b>' + ['I', 'II', 'III', 'IV'][G.era - 1] + ' ' + era.n + '</b>' + (G.era < 4 ? ' · ' + prog + '%' : '') + '</div>';
+  html += '<div class="chip era">' + p.icon + ' <b>' + p.name + '</b></div>';
+  html += '<div class="chip">⏳ <b>' + ['I', 'II', 'III', 'IV'][G.era - 1] + ' ' + era.n + '</b>' + (G.era < 4 ? ' · ' + prog + '%' : '') + '</div>';
   html += '<div class="chip">🎯 <b>' + G.turn + '</b>/' + CFG.TURNS + '</div>';
-  var evIn = 4 - (G.turn % 4);
-  html += '<div class="chip" style="opacity:.85">🎲 через <b>' + (evIn === 4 ? 4 : evIn) + '</b></div>';
   html += '<div class="chip">🌾 <b>' + fmt(G.res.food) + '</b></div>';
   html += '<div class="chip">🪵 <b>' + fmt(G.res.wood) + '</b></div>';
   html += '<div class="chip">💰 <b>' + fmt(G.res.gold) + '</b></div>';
   html += '<div class="chip">📚 <b>' + fmt(G.res.sci) + '</b></div>';
   if (G.era >= 3) html += '<div class="chip">⛏ <b>' + fmt(G.res.iron) + '</b></div>';
-  html += '<div class="chip">👥 <b>' + G.pop + '</b></div>';
-  html += '<div class="chip">🛡 <b>' + Math.round(G.cityHp) + '</b>/' + cityMaxHp() + '</div>';
+  html += '<div class="chip">👥 <b>' + totalPop() + '</b></div>';
+  html += '<div class="chip">🏙 <b>' + myCities().length + '</b>/' + cityLimit() + '</div>';
   if (G.raiders.length) html += '<div class="chip" style="border-color:rgba(255,110,110,.5);color:#ffb3b3">🏴 <b>' + G.raiders.length + '</b></div>';
+  if (G.promo) html += '<div class="chip" id="promoChip" style="border-color:rgba(255,215,110,.7);color:#ffd479">⚡ PROMO</div>';
   $('chips').innerHTML = html;
-  var off = modalOpen || G.over;
-  $('bTurn').classList.toggle('off', !!off);
+  var pc = $('promoChip');
+  if (pc) pc.onclick = openPromo;
+  $('bTurn').classList.toggle('off', !!(modalOpen || G.over));
 }
 
 function openSheet(title, html) {
@@ -1448,31 +1913,47 @@ function openSheet(title, html) {
   $('sheetBody').innerHTML = html;
   $('sheet').classList.add('on');
 }
-function closeSheet() {
-  $('sheet').classList.remove('on');
-  currentSheet = null;
-}
+function closeSheet() { $('sheet').classList.remove('on'); currentSheet = null; }
 function refreshSheet() {
-  if (currentSheet === 'city') openCity();
+  if (currentSheet === 'city') openCity(G.selectedCity);
   else if (currentSheet === 'court') openCourt();
   else if (currentSheet === 'wonders') openWonders();
+  else if (currentSheet === 'tile') { if (window.__lastTile) openTile(window.__lastTile); }
+  else if (currentSheet === 'promo') openPromo();
 }
 
 /* ---------- ГОРОД ---------- */
-function openCity() {
+function openCity(id) {
   currentSheet = 'city';
+  var cities = myCities();
+  if (!cities.length) { closeSheet(); return; }
+  var c = cityById(id) || cities[0];
+  if (c.owner !== 'me') c = cities[0];
+  G.selectedCity = c.id;
   var y = yieldsPerTurn();
   var html = '';
-  html += '<div class="row"><div class="av">🏛</div><div class="nm">Столица · население ' + G.pop +
-    '<div class="sub">Доход: 🌾' + Math.round(y.food) + ' · 🪵' + Math.round(y.wood) + ' · 💰' + Math.round(y.gold) +
-    ' · 📚' + Math.round(y.sci) + (G.era >= 3 ? ' · ⛏' + Math.round(y.iron) : '') + '</div></div>' +
-    '<div class="mini">🛡 ' + Math.round(G.cityHp) + '/' + cityMaxHp() + '</div></div>';
 
-  html += '<div class="sec">РАЙОНЫ · ' + G.slots.filter(function (s) { return s.type; }).length + '/8</div><div class="grid2">';
-  G.slots.forEach(function (s, i) {
+  if (cities.length > 1) {
+    html += '<div class="tabs">';
+    cities.forEach(function (x) {
+      html += '<button class="tab' + (x.id === c.id ? ' on' : '') + '" data-city="' + x.id + '">' + x.name + '</button>';
+    });
+    html += '</div>';
+  }
+
+  html += '<div class="row"><div class="av">' + (c.capital ? '🏛' : '🏘') + '</div><div class="nm">' + c.name +
+    ' · население ' + c.pop +
+    '<div class="sub">Доход: 🌾' + Math.round(y.food) + ' · 🪵' + Math.round(y.wood) + ' · 💰' + Math.round(y.gold) +
+    ' · 📚' + Math.round(y.sci) + (G.era >= 3 ? ' · ⛏' + Math.round(y.iron) : '') +
+    '<br>Обрабатывается ' + Math.min(3 + c.pop, cityTerritoryTiles(c).length) + ' гексов · население растит доход</div></div>' +
+    '<div class="mini">🛡 ' + Math.round(c.hp) + '/' + cityMaxHp(c) + '</div></div>';
+
+  html += '<div class="sec">РАЙОНЫ · ' + c.slots.slice(0, c.maxSlots).filter(function (s) { return s.type; }).length + '/' + c.maxSlots + '</div><div class="grid2">';
+  for (var i = 0; i < c.maxSlots; i++) {
+    var s = c.slots[i];
     if (!s.type) {
       html += '<div class="card"><div class="t" style="opacity:.45">+ Свободно</div><div class="d">Выбери постройку ниже</div></div>';
-      return;
+      continue;
     }
     var B = BUILD[s.type];
     var canUp = s.lvl < G.era;
@@ -1481,33 +1962,40 @@ function openCity() {
     html += '<div class="card built"><div class="t">' + B.icon + ' ' + B.name +
       ' <span class="lv">ур.' + s.lvl + '</span></div><div class="d">' + B.desc + '</div>' +
       (canUp
-        ? '<div class="cost' + (afford ? '' : ' no') + '">⬆️ ' + costText(cost) + '</div><button data-up="' + i + '"' + (afford ? '' : ' disabled') + '>УЛУЧШИТЬ</button>'
+        ? '<div class="cost' + (afford ? '' : ' no') + '">⬆️ ' + costText(cost) + '</div><button data-up="' + i + '" data-cid="' + c.id + '"' + (afford ? '' : ' disabled') + '>УЛУЧШИТЬ</button>'
         : '<div class="cost">максимум для эпохи</div>') + '</div>';
-  });
+  }
   html += '</div>';
 
-  var freeSlot = G.slots.some(function (s) { return !s.type; });
+  var freeSlot = c.slots.slice(0, c.maxSlots).some(function (s) { return !s.type; });
   html += '<div class="sec">ПОСТРОИТЬ</div><div class="grid2">';
   BUILD_KEYS.forEach(function (k) {
     var B = BUILD[k];
     var locked = B.era && G.era < B.era;
-    var dup = B.unique && G.slots.some(function (s) { return s.type === k; });
+    var coastal = B.coastal && !isCoastal(c);
+    var dup = B.unique && c.slots.some(function (s) { return s.type === k; });
     var cost = buildCostFor(k, 0);
     var afford = canAfford(cost);
-    var can = afford && freeSlot && !locked && !dup;
+    var can = afford && freeSlot && !locked && !dup && !coastal;
     html += '<div class="card"><div class="t">' + B.icon + ' ' + B.name + '</div><div class="d">' + B.desc + '</div>' +
-      '<div class="cost' + (afford ? '' : ' no') + '">' + costText(cost) + (locked ? ' · 🔒 ' + ERAS[B.era - 1].n : '') + '</div>' +
-      '<button data-build="' + k + '"' + (can ? '' : ' disabled') + '>' + (dup ? 'УЖЕ ЕСТЬ' : locked ? 'ЗАКРЫТО' : 'ПОСТРОИТЬ') + '</button></div>';
+      '<div class="cost' + (afford ? '' : ' no') + '">' + costText(cost) +
+      (locked ? ' · 🔒 ' + ERAS[B.era - 1].n : '') + (coastal ? ' · ⚓ нужен берег' : '') + '</div>' +
+      '<button data-build="' + k + '" data-cid="' + c.id + '"' + (can ? '' : ' disabled') + '>' +
+      (dup ? 'УЖЕ ЕСТЬ' : locked ? 'ЗАКРЫТО' : coastal ? 'НЕ У ВОДЫ' : 'ПОСТРОИТЬ') + '</button></div>';
   });
   html += '</div>';
 
-  html += '<div class="sec">ВОЙСКО · ' + G.units.length + '/6</div>';
-  ['inf', 'arch', 'cav'].forEach(function (t) {
-    var U = UNITS[t], c = unitCost(t), aff = canAfford(c);
+  html += '<div class="sec">ВОЙСКО · ' + (G.units.length + G.ships.length) + '/8</div>';
+  ['inf', 'arch', 'cav', 'scout', 'settler', 'ship'].forEach(function (t) {
+    var U = UNITS[t], cc = unitCost(t), aff = canAfford(cc);
+    var needPort = t === 'ship' && !myCities().some(function (x) { return x.slots.some(function (s) { return s.type === 'port'; }); });
     html += '<div class="row"><div class="av">' + U.icon + '</div><div class="nm">' + U.name +
       '<div class="sub">⚔' + (U.atk + mods().atkFlat) + ' · 🛡' + (U.def + mods().unitDef) + ' · ❤' + U.hp + ' · 👣' + (U.mp + mods().moveFlat) + '</div></div>' +
-      '<button class="mini gold" data-recruit="' + t + '"' + (aff ? '' : ' disabled') + '>' + costText(c) + '</button></div>';
+      '<button class="mini gold" data-recruit="' + t + '"' + (aff && !needPort ? '' : ' disabled') + '>' + (needPort ? '⚓ порт' : costText(cc)) + '</button></div>';
   });
+
+  html += '<div class="sec">УЛУЧШЕНИЯ ВНЕ ГОРОДА</div>' +
+    '<div style="font-size:12px;line-height:1.6;opacity:.7;padding:0 4px 6px">Тапни любой гекс рядом с городом — там можно поставить ферму, лесопилку, шахту или дорогу. Они дают доход каждый ход.</div>';
 
   if (G.decrees.length) {
     html += '<div class="sec">УКАЗЫ ИМПЕРИИ</div><div class="row" style="flex-wrap:wrap;gap:6px">';
@@ -1518,10 +2006,57 @@ function openCity() {
     html += '</div>';
   }
 
+  if (G.promo) {
+    html += '<div class="sec">ПРОМО-РЕЖИМ</div><div style="display:flex;gap:6px;padding:0 2px 8px">' +
+      '<button class="mini" data-promo="era">⚡ Эпоха</button>' +
+      '<button class="mini" data-promo="win">🏁 Победа</button>' +
+      '<button class="mini" data-promo="res">💎 +999</button></div>';
+  }
+
   html += '<div class="sec">ЖУРНАЛ</div><div style="font-size:11.5px;line-height:1.6;opacity:.62;padding:0 4px 10px">' +
     G.log.slice(0, 8).map(function (l) { return '· ' + l; }).join('<br>') + '</div>';
 
   openSheet('Город', html);
+}
+
+/* ---------- ГЕКС ---------- */
+function openTile(t) {
+  currentSheet = 'tile';
+  window.__lastTile = t;
+  var T = TERRAIN[t.terr];
+  var imp = G.imp[hexKey(t.q, t.r)];
+  var terr = inTerritory(t);
+  var html = '<div class="row"><div class="av">' + (t.terr === 'water' ? '🌊' : t.terr === 'forest' ? '🌲' : t.terr === 'hills' ? '⛰' : '🟩') + '</div>' +
+    '<div class="nm">' + T.name + (imp ? ' · ' + IMPROVE[imp.type].name : '') +
+    '<div class="sub">🌾' + T.food + ' · 🪵' + T.wood + (T.iron ? ' · ⛏' + T.iron : '') + (terr ? ' · территория ' + terr.name : ' · ничей') + '</div></div></div>';
+
+  var settler = G.units.filter(function (u) { return u.type === 'settler' && u.q === t.q && u.r === t.r; })[0];
+  if (settler) {
+    var ok = canFoundCity(settler);
+    html += '<div class="sec">КОЛОНИСТ</div><div class="card"><div class="t">👷 Основать город</div>' +
+      '<div class="d">Нужно 40 🌾 и 40 🪵, не ближе 3 гексов к другим городам. Лимит: ' + myCities().length + '/' + cityLimit() + '</div>' +
+      '<button data-found="' + settler.id + '"' + (ok ? '' : ' disabled') + '>' + (ok ? 'ОСНОВАТЬ ГОРОД' : 'НЕЛЬЗЯ ЗДЕСЬ') + '</button></div>';
+  }
+
+  if (terr && !t.city && t.terr !== 'water') {
+    html += '<div class="sec">УЛУЧШЕНИЯ</div><div class="grid2">';
+    Object.keys(IMPROVE).forEach(function (k) {
+      var I = IMPROVE[k];
+      var locked = I.era && G.era < I.era;
+      var cost = improveCost(k);
+      var aff = canAfford(cost) && !imp && !locked;
+      html += '<div class="card"><div class="t">' + I.icon + ' ' + I.name + '</div><div class="d">' + I.desc + '</div>' +
+        '<div class="cost' + (canAfford(cost) ? '' : ' no') + '">' + costText(cost) + (locked ? ' · 🔒 ' + ERAS[I.era - 1].n : '') + '</div>' +
+        '<button data-imp="' + k + '" data-q="' + t.q + '" data-r="' + t.r + '"' + (aff ? '' : ' disabled') + '>' +
+        (imp ? (imp.type === k ? 'УЖЕ ЕСТЬ' : 'ЗАНЯТО') : 'ПОСТРОИТЬ') + '</button></div>';
+    });
+    html += '</div>';
+  } else if (!terr && !t.city) {
+    html += '<div class="sec">ВНЕ ТЕРРИТОРИИ</div><div style="font-size:12px;line-height:1.6;opacity:.7;padding:0 4px 8px">' +
+      'Построй город ближе (колонистом) или расширь границы — тогда здесь можно будет строить.</div>';
+  }
+
+  openSheet('Гекс', html);
 }
 
 /* ---------- ДВОР ---------- */
@@ -1530,33 +2065,33 @@ function openCourt() {
   var html = '<div class="sec">СОСЕДИ</div>';
   G.ai.forEach(function (a, i) {
     var col = a.mood >= 7 ? '#7fe08a' : a.mood >= 4 ? '#ffd479' : '#ff7a6a';
-    html += '<div class="row"><div class="av">' + a.icon + '</div><div class="nm">' + a.name +
+    html += '<div class="row"><div class="av">' + a.icon + '</div><div class="nm">' + a.name + (a.defeated ? ' · разбит' : '') +
       '<div class="sub">Сила ' + a.power.toFixed(0) + ' · Настроение ' + a.mood.toFixed(1) + '/10' + (a.peace > 0 ? ' · 🕊 мир ' + a.peace : '') + '</div>' +
-      '<div class="mood" style="height:8px"><i style="width:' + (a.mood * 10) + '%;background:' + col + '"></i></div></div></div>' +
-      '<div style="display:flex;gap:6px;margin:-2px 0 10px 4px">' +
-      '<button class="mini" data-gift="' + i + '">🎁 Подарок · 25💰</button>' +
-      '<button class="mini ' + (a.mood >= 6 ? 'gold' : '') + '" data-pact="' + i + '"' + (a.mood >= 6 ? '' : ' disabled') + '>🕊 Пакт</button></div>';
+      '<div class="mood" style="height:8px"><i style="width:' + (a.mood * 10) + '%;background:' + col + '"></i></div></div></div>';
+    if (!a.defeated) {
+      html += '<div style="display:flex;gap:6px;margin:-2px 0 10px 4px">' +
+        '<button class="mini" data-gift="' + i + '">🎁 Подарок · 25💰</button>' +
+        '<button class="mini ' + (a.mood >= 6 ? 'gold' : '') + '" data-pact="' + i + '"' + (a.mood >= 6 ? '' : ' disabled') + '>🕊 Пакт</button></div>';
+    }
   });
   html += '<div class="sec">КАК ЭТО РАБОТАЕТ</div><div style="font-size:12px;line-height:1.65;opacity:.72;padding:0 4px 8px">' +
-    'Подарок поднимает настроение на +2. При настроении 6+ можно заключить пакт: 10 ходов мира и торговля (+золото каждый ход). ' +
-    'Чем ниже настроение, тем чаще приходят рейдеры. Война не объявляется кнопкой — она приходит сама, если соседи тебя не уважают.</div>';
+    'Подарок поднимает настроение на +2. При 6+ можно заключить пакт: 10 ходов мира и торговля. ' +
+    'Чем ниже настроение, тем чаще рейды. Чужой город можно взять войсками — тогда сосед выбывает.</div>';
   openSheet('Двор', html);
 }
 
 function giftTo(i) {
-  if (G.res.gold < 25) { toast('Нужно 25 золота'); return; }
-  G.res.gold -= 25;
+  if (!canAfford({ gold: 25 })) { toast('Нужно 25 золота'); return; }
+  pay({ gold: 25 });
   G.ai[i].mood = clamp(G.ai[i].mood + 2 + mods().moodFlat, 0, 10);
   toast('🎁 ' + G.ai[i].name + ' доволен (+2)');
   log('Подарок ' + G.ai[i].name);
   updateHUD(); refreshSheet();
 }
-
 function pactWith(i) {
   var a = G.ai[i];
-  if (a.mood < 6) { toast('Нужно настроение 6+ (сейчас ' + a.mood.toFixed(1) + ')'); return; }
-  a.peace = 10;
-  a.mood = clamp(a.mood + 1, 0, 10);
+  if (a.mood < 6) { toast('Нужно настроение 6+'); return; }
+  a.peace = 10; a.mood = clamp(a.mood + 1, 0, 10);
   toast('🕊 Пакт с ' + a.name + ' на 10 ходов');
   log('Пакт с ' + a.name);
   updateHUD(); refreshSheet();
@@ -1572,37 +2107,50 @@ function openWonders() {
     var prog = Math.min(100, Math.round((G.aw[w.id] || 0)));
     var aff = canAfford(w.cost);
     html += '<div class="card' + (mine ? ' built' : '') + '"><div class="t">' + w.icon + ' ' + w.name + '</div>' +
-      '<div class="d">' + w.desc + '</div>' +
-      '<div class="cost' + (aff ? '' : ' no') + '">' + costText(w.cost) + '</div>' +
+      '<div class="d">' + w.desc + '</div><div class="cost' + (aff ? '' : ' no') + '">' + costText(w.cost) + '</div>' +
       (mine ? '<div class="cost" style="color:#8fe08a">✔ ПОСТРОЕНО</div>'
         : lost ? '<div class="cost no">✖ УПУЩЕНО</div>'
           : '<div class="cost">Соседи: ' + prog + '%</div>' +
             '<div class="mood" style="margin:4px 0 0"><i style="width:' + prog + '%;background:#ff7a6a"></i></div>' +
-            '<button data-wonder="' + w.id + '"' + (aff ? '' : ' disabled') + '>ПОСТРОИТЬ</button>') +
-      '</div>';
+            '<button data-wonder="' + w.id + '"' + (aff ? '' : ' disabled') + '>ПОСТРОИТЬ</button>') + '</div>';
   });
-  html += '</div><div class="sec">ЗАЧЕМ</div><div style="font-size:12px;line-height:1.65;opacity:.72;padding:0 4px 8px">' +
-    'Чудо даёт бонус до конца партии, но стоит дорого. Соседи строят свои — если не успеешь, бонус уйдёт им.</div>';
+  html += '</div>';
+
+  html += '<div class="sec">ПОБЕДА НА ПЛАНЕТЕ</div>';
+  html += '<div class="card' + (G.beacon ? ' built' : '') + '"><div class="t">' + BEACON.icon + ' ' + BEACON.name + '</div>' +
+    '<div class="d">Построй маяк — и планета твоя. Альтернатива: взять все чужие города.</div>' +
+    (G.beacon ? '<div class="cost" style="color:#8fe08a">✔ ПОСТРОЕН</div>'
+      : '<div class="cost' + (canAfford(BEACON.cost) ? '' : ' no') + '">' + costText(BEACON.cost) + '</div>' +
+        '<button data-beacon="1"' + (canAfford(BEACON.cost) ? '' : ' disabled') + '>ПОСТРОИТЬ МАЯК</button>') + '</div>';
   openSheet('Чудеса', html);
 }
 
-/* ---------- модалки ---------- */
-function showModal(html) {
-  $('modalBox').innerHTML = html;
-  $('modalWrap').classList.add('on');
+/* ---------- ПРОМО ---------- */
+function openPromo() {
+  currentSheet = 'promo';
+  var html = '<div class="sec">ПРОМО-РЕЖИМ</div>' +
+    '<div style="font-size:12.5px;line-height:1.6;opacity:.75;padding:0 4px 10px">' +
+    'Промокод даёт бесплатные постройки, войска и указы, плюс кнопки «Эпоха» и «Победа» для быстрой проверки кампании.</div>' +
+    '<div class="card"><div class="t">⚡ Активен</div><div class="d">Все траты бесплатны</div>' +
+    '<div style="display:flex;gap:6px;margin-top:8px">' +
+    '<button class="mini" data-promo="era">⚡ Следующая эпоха</button>' +
+    '<button class="mini gold" data-promo="win">🏁 Победа на планете</button>' +
+    '</div><button class="mini" data-promo="off" style="margin-top:6px;width:100%">Выключить промо</button></div>';
+  openSheet('Промо', html);
 }
+
+/* ---------- модалки ---------- */
+function showModal(html) { $('modalBox').innerHTML = html; $('modalWrap').classList.add('on'); }
 
 function renderEvent(e) {
   var html = '<h3>' + e.t + '</h3><div class="sub">' + e.d + '</div>';
-  e.o.forEach(function (o, i) {
-    html += '<button class="opt" data-ev="' + i + '">' + o.l + '</button>';
-  });
+  e.o.forEach(function (o, i) { html += '<button class="opt" data-ev="' + i + '">' + o.l + '</button>'; });
   showModal(html);
   $('modalBox').querySelectorAll('[data-ev]').forEach(function (b) {
     b.onclick = function () {
       applyEvent(e.o[parseInt(b.getAttribute('data-ev'), 10)]);
       log(e.t);
-      refreshWorld(); updateHUD(); closeModal();
+      updateHUD(); closeModal();
     };
   });
 }
@@ -1618,8 +2166,8 @@ function renderDecree(opts) {
       var d = opts[parseInt(b.getAttribute('data-dec'), 10)];
       G.decrees.push(d.id);
       log('Указ: ' + d.name);
-      toast('📜 Указ принят: ' + d.name);
-      G.cityHp = Math.min(cityMaxHp(), G.cityHp + 2);
+      toast('📜 Указ: ' + d.name);
+      myCities().forEach(function (c) { c.hp = Math.min(cityMaxHp(c), c.hp + 2); });
       updateHUD(); closeModal();
     };
   });
@@ -1631,30 +2179,61 @@ function renderEra() {
   var html = '<h3 style="color:' + e.col + '">ЭПОХА ' + ['I', 'II', 'III', 'IV'][G.era - 1] + ' · ' + e.n + '</h3>' +
     '<div class="sub">' + e.sub + ' наступил.<br><br>' +
     '⬆️ Здания можно улучшать до уровня <b>' + G.era + '</b><br>' +
-    (G.era === 3 ? '⛏ На холмах открылось <b>железо</b>, доступна <b>шахта</b><br>' : '') +
-    (G.era === 2 ? '🌲 Часть лесов вырублена — равнины дают больше еды<br>' : '') +
-    (G.era === 4 ? '💰 Рынки и торговля достигли пика<br>' : '') +
-    '🏙 Город отстроился и восстановил защиту' + (next ? '<br><br>До следующей эпохи: «' + next + '»' : '') + '</div>' +
+    (G.era === 3 ? '⛏ Открылись <b>шахты</b> и железо на холмах<br>' : '') +
+    (G.era === 2 ? '🌲 Часть лесов вырублена<br>' : '') +
+    '🏙 Города восстановили защиту' + (next ? '<br><br>До следующей эпохи: «' + next + '»' : '') + '</div>' +
     '<button class="opt" data-ok="1" style="text-align:center;font-weight:900">ПРОДОЛЖИТЬ</button>';
   showModal(html);
   $('modalBox').querySelector('[data-ok]').onclick = function () { closeModal(); };
 }
 
-function renderEnd(d) {
-  var rk = rankFor(d.s);
-  var html = '<h3>Итоги 40 ходов</h3>' +
+function renderPlanetWin() {
+  var last = (G.planetIdx + 1 >= G.planetCount);
+  var html = '<h3 style="color:#ffd479">ПЛАНЕТА ЗАХВАЧЕНА</h3>' +
+    '<div class="sub">' + planet().icon + ' ' + planet().name + ' под контролем.<br>Очки за планету: <b>' + score() + '</b></div>';
+  if (last) {
+    html += '<button class="opt" data-fin="1" style="text-align:center;font-weight:900">ЗАВЕРШИТЬ ЗАБЕГ</button>';
+    showModal(html);
+    $('modalBox').querySelector('[data-fin]').onclick = function () { closeModal(); queueModal({ type: 'runend' }); };
+    return;
+  }
+  var owned = {};
+  G.relics.forEach(function (r) { owned[r] = 1; });
+  var opts = shuffle(RELICS.filter(function (r) { return !owned[r.id]; })).slice(0, 3);
+  html += '<div class="sec" style="margin-top:10px">ВЫБЕРИ РЕЛИКВИЮ НА ДАЛЬШЕЙШЕЕ</div>';
+  opts.forEach(function (r, i) {
+    html += '<button class="opt" data-relic="' + i + '">' + r.icon + ' ' + r.name + '<span class="e">' + r.desc + '</span></button>';
+  });
+  html += '<button class="opt" data-relic="-1" style="text-align:center;opacity:.7">Пропустить</button>';
+  showModal(html);
+  $('modalBox').querySelectorAll('[data-relic]').forEach(function (b) {
+    b.onclick = function () {
+      var idx = parseInt(b.getAttribute('data-relic'), 10);
+      var rid = idx >= 0 ? opts[idx].id : null;
+      closeModal();
+      setTimeout(function () { nextPlanet(rid); }, 120);
+    };
+  });
+}
+
+function renderRunEnd() {
+  var rk = rankFor(score());
+  var html = '<h3>Забег завершён</h3>' +
     '<div style="font-size:44px;font-weight:900;color:' + rk.c + ';letter-spacing:.1em;text-align:center;margin:6px 0">' + rk.r + '</div>' +
     '<div style="text-align:center;font-size:12px;letter-spacing:.18em;opacity:.7;margin-bottom:12px">' + rk.t + '</div>' +
-    '<div class="row"><div class="av">🎯</div><div class="nm">Очки<div class="sub">из 900+ на ранг S</div></div><b style="font-size:18px">' + d.s + '</b></div>' +
-    '<div class="row"><div class="av">🏛</div><div class="nm">Районы<div class="sub">' + G.slots.filter(function (s) { return s.type; }).length + ' из 8 · население ' + G.pop + '</div></div></div>' +
-    '<div class="row"><div class="av">🏆</div><div class="nm">Чудеса<div class="sub">' + Object.keys(G.wb).length + ' из 3</div></div></div>' +
-    '<div class="row"><div class="av">📜</div><div class="nm">Указы<div class="sub">' + G.decrees.length + ' принято</div></div></div>' +
-    '<div class="row"><div class="av">🥇</div><div class="nm">Лучший результат<div class="sub">' + d.best + '</div></div></div>' +
-    '<button class="opt" data-again="1" style="text-align:center;font-weight:900;margin-top:10px">НОВАЯ ПАРТИЯ</button>';
+    '<div class="row"><div class="av">🎯</div><div class="nm">Очки<div class="sub">планет пройдено: ' + (G.planetIdx + 1) + ' из ' + G.planetCount + '</div></div><b style="font-size:18px">' + score() + '</b></div>' +
+    '<div class="row"><div class="av">🏙</div><div class="nm">Города<div class="sub">' + myCities().length + ' · население ' + totalPop() + '</div></div></div>' +
+    '<div class="row"><div class="av">💎</div><div class="nm">Реликвии<div class="sub">' + (G.relics.length ? G.relics.map(function (r) { var R = null; RELICS.forEach(function (x) { if (x.id === r) R = x; }); return R ? R.icon + ' ' + R.name : r; }).join(', ') : 'нет') + '</div></div></div>' +
+    '<button class="opt" data-again="1" style="text-align:center;font-weight:900;margin-top:10px">НОВЫЙ ЗАБЕГ</button>';
   showModal(html);
   $('modalBox').querySelector('[data-again]').onclick = function () {
     localStorage.removeItem('epoch_save');
-    newGame(); buildWorld(); updateHUD(); closeModal();
+    var promo = G.promo, size = G.size;
+    newGame({ size: size, planetIdx: 0, relics: [], promo: promo });
+    initMaterials();
+    buildWorld();
+    updateHUD();
+    closeModal();
   };
 }
 
@@ -1662,25 +2241,28 @@ function renderEnd(d) {
 function refreshWorld() {
   if (!G) return;
   if (!cityGroup) buildWorld();
-  else { rebuildCityMeshes(); syncUnits(); }
+  else { myCities().forEach(rebuildCityMesh); syncUnits(); }
   updateHUD();
 }
 
 /* ---------- запуск ---------- */
 function startGame() {
   $('menu').classList.add('off');
-  if (G.turn === 1 && !G.hintShown) {
-    G.hintShown = 1;
-    setTimeout(function () { toast('🏛 Открой ГОРОД и построй первый район'); }, 700);
-    setTimeout(function () { toast('⚔️ Синие отряды — твои: тапни отряд, потом клетку'); }, 2600);
-    setTimeout(function () { toast('⏭ ХОД приносит ресурсы, события и указы'); }, 4500);
-  }
+  initMaterials();
   buildWorld();
   ensureLabels();
   updateHUD();
   closeSheet();
-  if (!window.__loopStarted) { window.__loopStarted = true; render(); }
+  if (!window.__loopStarted) { window.__loopStarted = true; render(0); }
+  if (!G.hintShown) {
+    G.hintShown = 1;
+    setTimeout(function () { toast('🏛 Открой ГОРОД и построй первый район'); }, 800);
+    setTimeout(function () { toast('👷 Колонист основывает новые города'); }, 2800);
+    setTimeout(function () { toast('🌫 Мир в тумане — води разведчиков'); }, 4800);
+  }
 }
+
+var pendingSize = 'M';
 
 function init() {
   if (typeof THREE === 'undefined') {
@@ -1688,22 +2270,39 @@ function init() {
     return;
   }
   initThree();
-  initMaterials();
   setupControls();
 
+  $('sizePick').addEventListener('click', function (e) {
+    var b = e.target.closest('.sz'); if (!b) return;
+    pendingSize = b.getAttribute('data-size');
+    $('sizePick').querySelectorAll('.sz').forEach(function (x) { x.classList.toggle('on', x === b); });
+  });
+
+  $('promoBtn').onclick = function () {
+    var v = ($('promoIn').value || '').trim().toUpperCase();
+    if (v === PROMO_CODE) {
+      $('promoState').textContent = '✓ промокод принят';
+      $('promoState').style.color = '#8fe08a';
+      window.__promoPending = true;
+    } else {
+      $('promoState').textContent = '✕ неверный код';
+      $('promoState').style.color = '#ff8a8a';
+    }
+  };
+
   $('btnPlay').onclick = function () {
-    newGame();
+    newGame({ size: pendingSize, promo: !!window.__promoPending });
     saveGame();
     startGame();
   };
   $('btnContinue').onclick = function () {
     if (loadGame()) startGame();
-    else { newGame(); saveGame(); startGame(); }
+    else { newGame({ size: pendingSize }); saveGame(); startGame(); }
   };
   if (hasSave()) $('btnContinue').style.display = 'inline-block';
 
   $('bTurn').onclick = function () { endTurn(); };
-  $('bCity').onclick = function () { openCity(); };
+  $('bCity').onclick = function () { openCity(G.selectedCity); };
   $('bCourt').onclick = function () { openCourt(); };
   $('bWonders').onclick = function () { openWonders(); };
   $('sheetClose').onclick = closeSheet;
@@ -1713,24 +2312,48 @@ function init() {
     var t = e.target;
     if (t.tagName !== 'BUTTON') t = t.closest('button');
     if (!t) return;
-    if (t.hasAttribute('data-up')) upgradeSlot(parseInt(t.getAttribute('data-up'), 10));
-    else if (t.hasAttribute('data-build')) buildInSlot(G.slots.findIndex(function (s) { return !s.type; }), t.getAttribute('data-build'));
+    if (t.hasAttribute('data-up')) upgradeSlot(cityById(parseInt(t.getAttribute('data-cid'), 10)), parseInt(t.getAttribute('data-up'), 10));
+    else if (t.hasAttribute('data-build')) {
+      var c = cityById(parseInt(t.getAttribute('data-cid'), 10));
+      var idx = c.slots.slice(0, c.maxSlots).findIndex(function (s) { return !s.type; });
+      buildInSlot(c, idx, t.getAttribute('data-build'));
+    }
     else if (t.hasAttribute('data-recruit')) recruit(t.getAttribute('data-recruit'));
+    else if (t.hasAttribute('data-city')) openCity(parseInt(t.getAttribute('data-city'), 10));
     else if (t.hasAttribute('data-gift')) giftTo(parseInt(t.getAttribute('data-gift'), 10));
     else if (t.hasAttribute('data-pact')) pactWith(parseInt(t.getAttribute('data-pact'), 10));
     else if (t.hasAttribute('data-wonder')) buildWonder(t.getAttribute('data-wonder'));
+    else if (t.hasAttribute('data-beacon')) buildBeacon();
+    else if (t.hasAttribute('data-imp')) {
+      var q = parseInt(t.getAttribute('data-q'), 10), r = parseInt(t.getAttribute('data-r'), 10);
+      var tile = G.map.map[hexKey(q, r)];
+      if (tile) improveTile(tile, t.getAttribute('data-imp'));
+    }
+    else if (t.hasAttribute('data-found')) {
+      var uid = t.getAttribute('data-found');
+      var u = G.units.filter(function (x) { return x.id === uid; })[0];
+      if (u && foundCity(u)) closeSheet();
+    }
+    else if (t.hasAttribute('data-promo')) {
+      var what = t.getAttribute('data-promo');
+      if (what === 'era') { if (G.era < 4) { advanceEra(); closeSheet(); } }
+      else if (what === 'win') { closeSheet(); winPlanet(); }
+      else if (what === 'res') { G.res.food += 999; G.res.wood += 999; G.res.gold += 999; G.res.sci += 999; G.res.iron += 999; updateHUD(); toast('💎 +999 всего'); }
+      else if (what === 'off') { G.promo = false; closeSheet(); updateHUD(); toast('Промо выключен'); }
+    }
   });
 
   window.addEventListener('keydown', function (e) {
     if (e.code === 'Space' || e.code === 'Enter') { e.preventDefault(); if (!modalOpen) endTurn(); }
-    if (e.code === 'Escape') { closeSheet(); }
+    if (e.code === 'Escape') closeSheet();
   });
 
-  // демо-мир за меню
-  newGame();
+  newGame({ size: 'M' });
+  initMaterials();
   buildWorld();
+  ensureLabels();
   updateHUD();
-  render();
+  render(0);
 }
 
 window.addEventListener('load', init);

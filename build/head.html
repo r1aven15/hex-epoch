@@ -24,10 +24,10 @@ html,body{margin:0;height:100%;overflow:hidden;background:radial-gradient(ellips
 #chips{display:flex;gap:5px;flex-wrap:wrap}
 .chip{display:flex;align-items:center;gap:4px;background:rgba(9,15,26,.82);
   border:1px solid rgba(120,180,255,.18);border-radius:10px;padding:4px 8px;
-  font-size:12.5px;font-weight:800;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+  font-size:12.5px;font-weight:800;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);pointer-events:auto}
 .chip b{color:#ffd479;font-weight:900}
 .chip.era{background:linear-gradient(135deg,rgba(90,60,160,.85),rgba(40,26,80,.9));border-color:rgba(180,150,255,.4)}
-#toasts{position:fixed;left:0;right:0;top:calc(env(safe-area-inset-top,0px) + 84px);z-index:25;
+#toasts{position:fixed;left:0;right:0;top:calc(env(safe-area-inset-top,0px) + 92px);z-index:25;
   display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none}
 .toast{background:rgba(12,20,34,.94);border:1px solid rgba(140,200,255,.28);border-radius:12px;
   padding:8px 14px;font-size:13px;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.45);
@@ -86,7 +86,10 @@ html,body{margin:0;height:100%;overflow:hidden;background:radial-gradient(ellips
   font-weight:900;background:rgba(120,180,255,.16);color:#dbe7ff}
 .mini:active{transform:scale(.96)}
 .mini.gold{background:linear-gradient(180deg,#ffd977,#e8a52f);color:#241705}
-.mini.red{background:rgba(255,90,90,.2);color:#ffb3b3}
+.tabs{display:flex;gap:6px;overflow:auto;margin-bottom:8px;padding-bottom:2px}
+.tab{border:1px solid rgba(120,180,255,.2);background:rgba(20,30,50,.7);color:#cfe0ff;
+  border-radius:10px;padding:6px 10px;font-family:inherit;font-size:11.5px;font-weight:900;white-space:nowrap}
+.tab.on{background:linear-gradient(180deg,#ffd977,#e8a52f);color:#241705;border-color:#ffe6a8}
 #modalWrap{position:fixed;inset:0;z-index:40;display:none;align-items:center;justify-content:center;
   padding:16px;background:rgba(3,6,12,.72);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
 #modalWrap.on{display:flex}
@@ -103,19 +106,30 @@ html,body{margin:0;height:100%;overflow:hidden;background:radial-gradient(ellips
 .opt .e{display:block;font-size:11px;font-weight:700;opacity:.62;margin-top:3px}
 .opt:disabled{opacity:.4}
 #menu{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;
-  align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;
-  background:radial-gradient(ellipse at 50% 30%,#16264a 0%,#070b14 70%)}
+  align-items:center;justify-content:center;gap:12px;padding:24px;text-align:center;
+  background:radial-gradient(ellipse at 50% 30%,#16264a 0%,#070b14 70%);overflow:auto}
 #menu.off{display:none}
 #menu h1{font-size:34px;margin:0;letter-spacing:.14em;font-weight:900;
   background:linear-gradient(180deg,#ffe6a8,#e8a52f);-webkit-background-clip:text;background-clip:text;
   color:transparent;filter:drop-shadow(0 6px 18px rgba(230,165,50,.3))}
 #menu .tag{font-size:12px;letter-spacing:.22em;opacity:.55;font-weight:800;margin-top:-6px}
-#menu .rules{font-size:12.5px;line-height:1.6;opacity:.75;max-width:340px;margin-top:6px}
+#menu .rules{font-size:12.5px;line-height:1.6;opacity:.75;max-width:340px;margin-top:2px}
+#sizePick{display:flex;gap:8px;margin-top:4px}
+.sz{width:78px;border:1px solid rgba(120,180,255,.25);background:rgba(16,24,40,.9);color:#cfe0ff;
+  border-radius:14px;padding:10px 4px;font-family:inherit;font-weight:900;font-size:17px;line-height:1.1}
+.sz span{display:block;font-size:9.5px;font-weight:800;opacity:.6;margin-top:4px;letter-spacing:.02em}
+.sz.on{background:linear-gradient(180deg,#ffd977,#e8a52f);color:#241705;border-color:#ffe6a8}
 #menu .big{border:0;border-radius:16px;padding:15px 42px;font-family:inherit;font-size:15px;
   font-weight:900;letter-spacing:.1em;background:linear-gradient(180deg,#ffd977,#e8a52f);color:#241705;
   box-shadow:0 12px 30px rgba(240,175,60,.35)}
 #menu .link{background:none;border:0;color:#9fc0ff;font-family:inherit;font-size:12.5px;
   font-weight:800;text-decoration:underline;opacity:.8}
+#promoRow{display:flex;gap:6px;align-items:center;margin-top:2px}
+#promoIn{background:rgba(10,16,28,.9);border:1px solid rgba(120,180,255,.25);border-radius:10px;
+  color:#e6efff;padding:8px 10px;font-family:inherit;font-size:12px;width:190px;outline:none}
+#promoBtn{border:1px solid rgba(120,180,255,.25);background:rgba(120,180,255,.14);color:#dbe7ff;
+  border-radius:10px;padding:8px 12px;font-family:inherit;font-size:11.5px;font-weight:900}
+#promoState{font-size:10.5px;font-weight:800;opacity:.8;min-height:14px}
 </style>
 </head>
 <body>
@@ -137,13 +151,23 @@ html,body{margin:0;height:100%;overflow:hidden;background:radial-gradient(ellips
 <div id="modalWrap"><div class="modal" id="modalBox"></div></div>
 <div id="menu">
   <h1>ЭПОХИ</h1>
-  <div class="tag">ИМПЕРИЯ НА ГЕКСАХ</div>
-  <div class="rules">Развивай город, принимай указы, переживай эпохи.<br>
-    Каждые 4 хода — событие, каждые 5 — новый указ, каждые 12 — новая эпоха.<br>
-    Переживи 40 ходов и набери больше всех очков.</div>
-  <button class="big" id="btnPlay">ИГРАТЬ</button>
+  <div class="tag">КОЛОНИЗАЦИЯ ПЛАНЕТ</div>
+  <div class="rules">Высадись на планету, построй города, переживи 4 эпохи.<br>
+    Туман войны, колонисты, порты, дороги и чужие колонии.<br>
+    Победил планету — забери реликвию и лети дальше.</div>
+  <div id="sizePick">
+    <button class="sz" data-size="S">S<span>10×8 · 1 сосед</span></button>
+    <button class="sz on" data-size="M">M<span>14×10 · 2 соседа</span></button>
+    <button class="sz" data-size="L">L<span>18×12 · 3 соседа</span></button>
+  </div>
+  <button class="big" id="btnPlay">ВЫСАДКА</button>
   <button class="link" id="btnContinue" style="display:none">Продолжить сохранение</button>
-  <div style="position:absolute;bottom:18px;font-size:10.5px;letter-spacing:.18em;opacity:.35;font-weight:800">ПРОТОТИП · v0.1</div>
+  <div id="promoRow">
+    <input id="promoIn" placeholder="промокод" autocomplete="off">
+    <button id="promoBtn">ОК</button>
+  </div>
+  <div id="promoState"></div>
+  <div style="position:absolute;bottom:14px;font-size:10.5px;letter-spacing:.18em;opacity:.35;font-weight:800">ПРОТОТИП · v0.2</div>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
